@@ -1,17 +1,23 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: a9ffbba797aa0c6dfbd417c2df77ed99cae34100
+// Generated from x23c commit: 00312ed8fe34994dadea7c3a65612de5b62180ca
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
 
 
 
+export interface ShardIdentity {
+  shard_id: bigint;
+  total_shards: bigint;
+}
+
 export interface ShardCard {
   protocol: proto.ProtocolCommit;
   upid: proto.UPID;
   block_height: proto.BlockHeight;
+  identity: proto.ShardIdentity;
   address_for_exec: proto.ServerAddress;
   address_for_sched: proto.ServerAddress;
   address_for_auth: proto.ServerAddress;
@@ -36,11 +42,24 @@ export interface NativeTokensTransferredChunk {
 // XDR Codecs below this point
 //
 
+const _ShardIdentity: XdrCodec<ShardIdentity> = withCodecBudget<ShardIdentity>({
+  encode(w, val) {
+    w.writeUint32(val.shard_id);
+    w.writeUint32(val.total_shards);
+  },
+  decode(r) {
+    const shard_id = r.readUint32();
+    const total_shards = r.readUint32();
+    return { shard_id, total_shards };
+  },
+});
+
 const _ShardCard: XdrCodec<ShardCard> = withCodecBudget<ShardCard>({
   encode(w, val) {
     proto.codec.ProtocolCommit.encode(w, val.protocol);
     proto.codec.UPID.encode(w, val.upid);
     proto.codec.BlockHeight.encode(w, val.block_height);
+    proto.codec.ShardIdentity.encode(w, val.identity);
     proto.codec.ServerAddress.encode(w, val.address_for_exec);
     proto.codec.ServerAddress.encode(w, val.address_for_sched);
     proto.codec.ServerAddress.encode(w, val.address_for_auth);
@@ -49,10 +68,11 @@ const _ShardCard: XdrCodec<ShardCard> = withCodecBudget<ShardCard>({
     const protocol = proto.codec.ProtocolCommit.decode(r);
     const upid = proto.codec.UPID.decode(r);
     const block_height = proto.codec.BlockHeight.decode(r);
+    const identity = proto.codec.ShardIdentity.decode(r);
     const address_for_exec = proto.codec.ServerAddress.decode(r);
     const address_for_sched = proto.codec.ServerAddress.decode(r);
     const address_for_auth = proto.codec.ServerAddress.decode(r);
-    return { protocol, upid, block_height, address_for_exec, address_for_sched, address_for_auth };
+    return { protocol, upid, block_height, identity, address_for_exec, address_for_sched, address_for_auth };
   },
 });
 
@@ -85,6 +105,7 @@ const _NativeTokensTransferredChunk: XdrCodec<NativeTokensTransferredChunk> = wi
 });
 
 export const codec = {
+  ShardIdentity: _ShardIdentity,
   ShardCard: _ShardCard,
   Delta: _Delta,
   NativeTokensTransferredChunk: _NativeTokensTransferredChunk,
