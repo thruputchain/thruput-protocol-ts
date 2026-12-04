@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 00312ed8fe34994dadea7c3a65612de5b62180ca
+// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
 
 // Copyright 2015 Stellar Development Foundation and contributors. Licensed
 // under the Apache License, Version 2.0. See the COPYING file at the root
