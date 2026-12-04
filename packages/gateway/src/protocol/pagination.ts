@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 00312ed8fe34994dadea7c3a65612de5b62180ca
+// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
 
 // clang-format off
 
@@ -27,9 +27,17 @@ export type BlockAnchor =
   | { kind: proto.BlockAnchorKind.AnchorAtHeight; height: proto.BlockHeight }
 ;
 
-/** XDR: `typedef opaque PaginationCursor<>`. */
-export type PaginationCursor = Uint8Array & { readonly __brand: { readonly PaginationCursor: true } };
+export const kMaxPaginationCursorBytes = 256n;
+/**
+ * Type-level value of {@link kMaxPaginationCursorBytes}, for use in array-bound positions.
+ * @hidden
+ */
+export type kMaxPaginationCursorBytes = 256;
+
+/** XDR: `typedef opaque PaginationCursor<kMaxPaginationCursorBytes>` — max {@link kMaxPaginationCursorBytes} bytes. */
+export type PaginationCursor = VarBytes<proto.kMaxPaginationCursorBytes> & { readonly __brand: { readonly PaginationCursor: true } };
 export function paginationCursor(data: Uint8Array): PaginationCursor {
+  if (data.length > Number(proto.kMaxPaginationCursorBytes)) throw new Error(`PaginationCursor exceeds max length kMaxPaginationCursorBytes, got ${data.length}`);
   return data as PaginationCursor;
 }
 
@@ -76,8 +84,8 @@ const _BlockAnchor: XdrCodec<BlockAnchor> = withCodecBudget<BlockAnchor>({
 });
 
 const _PaginationCursor: XdrCodec<PaginationCursor> = {
-  encode(w, val) { w.writeVarOpaque(val, Number(0xFFFFFFFF)); },
-  decode(r) { return paginationCursor(r.readVarOpaque(Number(0xFFFFFFFF))); },
+  encode(w, val) { w.writeVarOpaque(val, Number(proto.kMaxPaginationCursorBytes)); },
+  decode(r) { return paginationCursor(r.readVarOpaque(Number(proto.kMaxPaginationCursorBytes))); },
 };
 
 export const codec = {
