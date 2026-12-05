@@ -50,7 +50,8 @@ describe("contract-spec AST codecs: roundtrip", () => {
       { v: ContractTypeKind.I128 },
       { v: ContractTypeKind.String },
       { v: ContractTypeKind.Address },
-      { v: ContractTypeKind.Named, named: specId("MyStruct") },
+      { v: ContractTypeKind.Named, named: { name: specId("MyStruct"), args: [] } },
+      { v: ContractTypeKind.Opaque },
     ];
     for (const val of variants) {
       expect(deserialize(serialize(val, codec.ContractType), codec.ContractType)).toEqual(val);
@@ -67,15 +68,25 @@ describe("contract-spec AST codecs: roundtrip", () => {
     expect(deserializeCxs(serializeCxs(val, codec.ContractType), codec.ContractType)).toEqual(val);
   });
 
-  it("round-trips ContractSignedTokenPreimage with and without inner type", () => {
-    for (const preimage_type of [null, makeNestedType()]) {
-      const val = { preimage_type };
-      expect(
-        deserialize(
-          serialize(val, codec.ContractSignedTokenPreimage),
-          codec.ContractSignedTokenPreimage,
-        )
-      ).toEqual(val);
+  it("round-trips the ContractType variants that wrap other types", () => {
+    const param: ContractType = { v: ContractTypeKind.TypeParam, type_param: contractSpecString("T") };
+    const variants: ContractType[] = [
+      { v: ContractTypeKind.Named, named: { name: specId("Envelope"), args: [makeNestedType()] } },
+      { v: ContractTypeKind.Encoded, encoded_inner: param },
+      { v: ContractTypeKind.SignedToken, signed_token_payload: makeNestedType() },
+      {
+        v: ContractTypeKind.SignedToken,
+        signed_token_payload: {
+          v: ContractTypeKind.AnyOf,
+          any_of: [
+            { v: ContractTypeKind.Named, named: { name: specId("Allowance"), args: [] } },
+            { v: ContractTypeKind.Named, named: { name: specId("Permit"), args: [] } },
+          ],
+        },
+      },
+    ];
+    for (const val of variants) {
+      expect(deserialize(serialize(val, codec.ContractType), codec.ContractType)).toEqual(val);
     }
   });
 
@@ -101,6 +112,7 @@ describe("contract-spec AST codecs: roundtrip", () => {
         v: ContractTypeDefKind.TypeDefStruct,
         struct_def: {
           name: specId("Point"),
+          type_params: [],
           fields: [
             { name: contractSpecString("x"), ty: { v: ContractTypeKind.U64 } },
             { name: contractSpecString("y"), ty: { v: ContractTypeKind.U64 } },
@@ -121,13 +133,14 @@ describe("contract-spec AST codecs: roundtrip", () => {
         v: ContractTypeDefKind.TypeDefUnion,
         union_def: {
           name: specId("Shape"),
+          type_params: [contractSpecString("T")],
           cases: [
             {
               name: contractSpecString("Circle"),
               discriminant: 0n,
               case_type: {
                 v: ContractUnionCaseKind.UnionCaseTuple,
-                tuple: [{ v: ContractTypeKind.U32 }],
+                tuple: [{ v: ContractTypeKind.TypeParam, type_param: contractSpecString("T") }],
               },
             },
             {
@@ -181,6 +194,7 @@ describe("contract-spec AST codecs: roundtrip", () => {
           v: ContractTypeDefKind.TypeDefStruct,
           struct_def: {
             name: specId("State"),
+            type_params: [],
             fields: [{ name: contractSpecString("count"), ty: { v: ContractTypeKind.U64 } }],
           },
         },
