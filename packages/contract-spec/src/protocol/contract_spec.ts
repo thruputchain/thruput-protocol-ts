@@ -37,8 +37,10 @@ export interface ContractVectorType {
   max_len: bigint;
 }
 
-export interface ContractSignedTokenPreimage {
-  preimage_type: proto.ContractType | null;
+export interface ContractNamedType {
+  name: proto.ContractSpecId;
+  /** XDR: `ContractType args<>`. */
+  args: proto.ContractType[];
 }
 
 export enum ContractTypeKind {
@@ -62,6 +64,10 @@ export enum ContractTypeKind {
   SignedToken = 17,
   U256 = 18,
   I256 = 19,
+  Encoded = 20,
+  Opaque = 21,
+  AnyOf = 22,
+  TypeParam = 23,
 }
 
 export type ContractType =
@@ -79,12 +85,16 @@ export type ContractType =
   | { v: proto.ContractTypeKind.Option; option_inner: proto.ContractType }
   | { v: proto.ContractTypeKind.Vector; vector: proto.ContractVectorType }
   | { v: proto.ContractTypeKind.Tuple; tuple: proto.ContractType[] }
-  | { v: proto.ContractTypeKind.Named; named: proto.ContractSpecId }
+  | { v: proto.ContractTypeKind.Named; named: proto.ContractNamedType }
   | { v: proto.ContractTypeKind.U8 }
   | { v: proto.ContractTypeKind.Array; array: proto.ContractArrayType }
-  | { v: proto.ContractTypeKind.SignedToken; signed_token_preimage: proto.ContractSignedTokenPreimage }
+  | { v: proto.ContractTypeKind.SignedToken; signed_token_payload: proto.ContractType }
   | { v: proto.ContractTypeKind.U256 }
   | { v: proto.ContractTypeKind.I256 }
+  | { v: proto.ContractTypeKind.Encoded; encoded_inner: proto.ContractType }
+  | { v: proto.ContractTypeKind.Opaque }
+  | { v: proto.ContractTypeKind.AnyOf; any_of: proto.ContractType[] }
+  | { v: proto.ContractTypeKind.TypeParam; type_param: proto.ContractSpecString }
 ;
 
 export interface ContractExceptionType {
@@ -122,6 +132,8 @@ export interface ContractSpecInterface {
 
 export interface ContractStructDef {
   name: proto.ContractSpecId;
+  /** XDR: `ContractSpecString type_params<>`. */
+  type_params: proto.ContractSpecString[];
   /** XDR: `ContractField fields<>`. */
   fields: proto.ContractField[];
 }
@@ -157,6 +169,8 @@ export interface ContractUnionCase {
 
 export interface ContractUnionDef {
   name: proto.ContractSpecId;
+  /** XDR: `ContractSpecString type_params<>`. */
+  type_params: proto.ContractSpecString[];
   /** XDR: `ContractUnionCase cases<>`. */
   cases: proto.ContractUnionCase[];
 }
@@ -241,13 +255,15 @@ const _ContractVectorType: XdrCodec<ContractVectorType> = withCodecBudget<Contra
   },
 });
 
-const _ContractSignedTokenPreimage: XdrCodec<ContractSignedTokenPreimage> = withCodecBudget<ContractSignedTokenPreimage>({
+const _ContractNamedType: XdrCodec<ContractNamedType> = withCodecBudget<ContractNamedType>({
   encode(w, val) {
-    OptionCodec(proto.codec.ContractType as XdrCodec<proto.ContractType>).encode(w, val.preimage_type);
+    proto.codec.ContractSpecId.encode(w, val.name);
+    VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).encode(w, val.args);
   },
   decode(r) {
-    const preimage_type = OptionCodec(proto.codec.ContractType as XdrCodec<proto.ContractType>).decode(r);
-    return { preimage_type };
+    const name = proto.codec.ContractSpecId.decode(r);
+    const args = VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).decode(r);
+    return { name, args };
   },
 });
 
@@ -292,7 +308,7 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
         VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).encode(w, val.tuple);
         break;
       case proto.ContractTypeKind.Named:
-        proto.codec.ContractSpecId.encode(w, val.named);
+        proto.codec.ContractNamedType.encode(w, val.named);
         break;
       case proto.ContractTypeKind.U8:
         break;
@@ -300,11 +316,22 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
         proto.codec.ContractArrayType.encode(w, val.array);
         break;
       case proto.ContractTypeKind.SignedToken:
-        proto.codec.ContractSignedTokenPreimage.encode(w, val.signed_token_preimage);
+        proto.codec.ContractType.encode(w, val.signed_token_payload);
         break;
       case proto.ContractTypeKind.U256:
         break;
       case proto.ContractTypeKind.I256:
+        break;
+      case proto.ContractTypeKind.Encoded:
+        proto.codec.ContractType.encode(w, val.encoded_inner);
+        break;
+      case proto.ContractTypeKind.Opaque:
+        break;
+      case proto.ContractTypeKind.AnyOf:
+        VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).encode(w, val.any_of);
+        break;
+      case proto.ContractTypeKind.TypeParam:
+        proto.codec.ContractSpecString.encode(w, val.type_param);
         break;
     }
   },
@@ -343,7 +370,7 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
         const tuple = VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).decode(r);
         return { v, tuple };
       case proto.ContractTypeKind.Named:
-        const named = proto.codec.ContractSpecId.decode(r);
+        const named = proto.codec.ContractNamedType.decode(r);
         return { v, named };
       case proto.ContractTypeKind.U8:
         return { v } as ContractType;
@@ -351,12 +378,23 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
         const array = proto.codec.ContractArrayType.decode(r);
         return { v, array };
       case proto.ContractTypeKind.SignedToken:
-        const signed_token_preimage = proto.codec.ContractSignedTokenPreimage.decode(r);
-        return { v, signed_token_preimage };
+        const signed_token_payload = proto.codec.ContractType.decode(r);
+        return { v, signed_token_payload };
       case proto.ContractTypeKind.U256:
         return { v } as ContractType;
       case proto.ContractTypeKind.I256:
         return { v } as ContractType;
+      case proto.ContractTypeKind.Encoded:
+        const encoded_inner = proto.codec.ContractType.decode(r);
+        return { v, encoded_inner };
+      case proto.ContractTypeKind.Opaque:
+        return { v } as ContractType;
+      case proto.ContractTypeKind.AnyOf:
+        const any_of = VarArrayCodec(proto.codec.ContractType, Number(0xFFFFFFFF)).decode(r);
+        return { v, any_of };
+      case proto.ContractTypeKind.TypeParam:
+        const type_param = proto.codec.ContractSpecString.decode(r);
+        return { v, type_param };
       default:
         throw new Error(`Unknown ContractType discriminant: ${v}`);
     }
@@ -427,12 +465,14 @@ const _ContractSpecInterface: XdrCodec<ContractSpecInterface> = withCodecBudget<
 const _ContractStructDef: XdrCodec<ContractStructDef> = withCodecBudget<ContractStructDef>({
   encode(w, val) {
     proto.codec.ContractSpecId.encode(w, val.name);
+    VarArrayCodec(proto.codec.ContractSpecString, Number(0xFFFFFFFF)).encode(w, val.type_params);
     VarArrayCodec(proto.codec.ContractField, Number(0xFFFFFFFF)).encode(w, val.fields);
   },
   decode(r) {
     const name = proto.codec.ContractSpecId.decode(r);
+    const type_params = VarArrayCodec(proto.codec.ContractSpecString, Number(0xFFFFFFFF)).decode(r);
     const fields = VarArrayCodec(proto.codec.ContractField, Number(0xFFFFFFFF)).decode(r);
-    return { name, fields };
+    return { name, type_params, fields };
   },
 });
 
@@ -513,12 +553,14 @@ const _ContractUnionCase: XdrCodec<ContractUnionCase> = withCodecBudget<Contract
 const _ContractUnionDef: XdrCodec<ContractUnionDef> = withCodecBudget<ContractUnionDef>({
   encode(w, val) {
     proto.codec.ContractSpecId.encode(w, val.name);
+    VarArrayCodec(proto.codec.ContractSpecString, Number(0xFFFFFFFF)).encode(w, val.type_params);
     VarArrayCodec(proto.codec.ContractUnionCase, Number(0xFFFFFFFF)).encode(w, val.cases);
   },
   decode(r) {
     const name = proto.codec.ContractSpecId.decode(r);
+    const type_params = VarArrayCodec(proto.codec.ContractSpecString, Number(0xFFFFFFFF)).decode(r);
     const cases = VarArrayCodec(proto.codec.ContractUnionCase, Number(0xFFFFFFFF)).decode(r);
-    return { name, cases };
+    return { name, type_params, cases };
   },
 });
 
@@ -595,7 +637,7 @@ export const codec = {
   ContractSpecId: _ContractSpecId,
   ContractArrayType: _ContractArrayType,
   ContractVectorType: _ContractVectorType,
-  ContractSignedTokenPreimage: _ContractSignedTokenPreimage,
+  ContractNamedType: _ContractNamedType,
   ContractTypeKind: _ContractTypeKind,
   ContractType: _ContractType,
   ContractExceptionType: _ContractExceptionType,
