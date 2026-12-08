@@ -416,6 +416,9 @@ describe("CXS round-trip — all integer types", () => {
     it("round-trips UTF-8", () => {
       expect(roundtrip(w => w.writeString("grüße", 100), r => r.readString(100))).toBe("grüße");
     });
+    it("keeps a leading U+FEFF", () => {
+      expect(roundtrip(w => w.writeString("\ufeffhi", 100), r => r.readString(100))).toBe("\ufeffhi");
+    });
   });
 
   describe("remaining / position", () => {

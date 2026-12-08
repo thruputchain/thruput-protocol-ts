@@ -2,7 +2,9 @@ import type { IReader } from "./codec.js";
 import { DecodeBudget, type CodecLimits } from "./budget.js";
 import { paddedLen } from "./padding.js";
 
-const textDecoder = new TextDecoder("utf-8", { fatal: true });
+// By default a TextDecoder drops a leading U+FEFF, which is part of the
+// string: keep it, so a string reads back as it was written.
+const textDecoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
 /** Reads standard XDR bytes as defined by RFC 4506. */
 export class XdrReader implements IReader {
