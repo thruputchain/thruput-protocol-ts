@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
+// Generated from x23c commit: 278c68fe7f439edef0248a3c609db313f1e91cdb
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -28,6 +28,7 @@ export enum ConfigParamID {
   kConfigParamMaxSubtransactionOutputBytes = 16,
   kConfigParamMinSyscallApiMinor = 17,
   kConfigParamMaxSyscallApiMinor = 18,
+  kConfigParamMaxOutboundQueueBlockEntries = 19,
 }
 
 export type ConfigParam =
@@ -50,6 +51,7 @@ export type ConfigParam =
   | { param: proto.ConfigParamID.kConfigParamMaxSubtransactionOutputBytes; max_subtransaction_output_bytes: bigint }
   | { param: proto.ConfigParamID.kConfigParamMinSyscallApiMinor; min_syscall_api_minor: bigint }
   | { param: proto.ConfigParamID.kConfigParamMaxSyscallApiMinor; max_syscall_api_minor: bigint }
+  | { param: proto.ConfigParamID.kConfigParamMaxOutboundQueueBlockEntries; max_outbound_queue_block_entries: bigint }
 ;
 
 export interface NetworkConfigV0 {
@@ -138,6 +140,9 @@ const _ConfigParam: XdrCodec<ConfigParam> = withCodecBudget<ConfigParam>({
       case proto.ConfigParamID.kConfigParamMaxSyscallApiMinor:
         w.writeUint32(val.max_syscall_api_minor);
         break;
+      case proto.ConfigParamID.kConfigParamMaxOutboundQueueBlockEntries:
+        w.writeUint32(val.max_outbound_queue_block_entries);
+        break;
     }
   },
   decode(r) {
@@ -200,6 +205,9 @@ const _ConfigParam: XdrCodec<ConfigParam> = withCodecBudget<ConfigParam>({
       case proto.ConfigParamID.kConfigParamMaxSyscallApiMinor:
         const max_syscall_api_minor = r.readUint32();
         return { param, max_syscall_api_minor };
+      case proto.ConfigParamID.kConfigParamMaxOutboundQueueBlockEntries:
+        const max_outbound_queue_block_entries = r.readUint32();
+        return { param, max_outbound_queue_block_entries };
       default:
         throw new Error(`Unknown ConfigParam discriminant: ${param}`);
     }

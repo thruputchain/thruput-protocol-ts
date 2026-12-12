@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
+// Generated from x23c commit: 278c68fe7f439edef0248a3c609db313f1e91cdb
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -24,6 +24,7 @@ export interface ProposalHeader {
   txs_hash: proto.TxsHash;
   storage_hash: proto.StorageShortHash;
   events_hash: proto.EventsHash;
+  outbound_hash: proto.OutboundHash;
 }
 
 
@@ -56,6 +57,7 @@ const _ProposalHeader: XdrCodec<ProposalHeader> = withCodecBudget<ProposalHeader
     proto.codec.TxsHash.encode(w, val.txs_hash);
     proto.codec.StorageShortHash.encode(w, val.storage_hash);
     proto.codec.EventsHash.encode(w, val.events_hash);
+    proto.codec.OutboundHash.encode(w, val.outbound_hash);
   },
   decode(r) {
     const ext = proto.codec.ExtensionPoint.decode(r);
@@ -67,7 +69,8 @@ const _ProposalHeader: XdrCodec<ProposalHeader> = withCodecBudget<ProposalHeader
     const txs_hash = proto.codec.TxsHash.decode(r);
     const storage_hash = proto.codec.StorageShortHash.decode(r);
     const events_hash = proto.codec.EventsHash.decode(r);
-    return { ext, network_hash, config_hash, proposer, block_timepoint, block_height, txs_hash, storage_hash, events_hash };
+    const outbound_hash = proto.codec.OutboundHash.decode(r);
+    return { ext, network_hash, config_hash, proposer, block_timepoint, block_height, txs_hash, storage_hash, events_hash, outbound_hash };
   },
 });
 
