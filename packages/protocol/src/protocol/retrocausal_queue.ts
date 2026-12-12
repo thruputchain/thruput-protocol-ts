@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
+// Generated from x23c commit: 278c68fe7f439edef0248a3c609db313f1e91cdb
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -64,8 +64,22 @@ export interface RetrocausalQueueInsertDelta {
   added_entries: VarArray<proto.QueueEntry, proto.kRetrocausalQueueBlockEntriesMaxLen>;
 }
 
+export enum RetrocausalQueueConsumeStatus {
+  kRcqNoConsume = 0,
+  kRcqConsume = 1,
+  kRcqReplace = 2,
+  kRcqReplaceConsume = 3,
+}
+
+export type RetrocausalQueueConsume =
+  | { status: proto.RetrocausalQueueConsumeStatus.kRcqNoConsume }
+  | { status: proto.RetrocausalQueueConsumeStatus.kRcqReplace }
+  | { status: proto.RetrocausalQueueConsumeStatus.kRcqConsume; delta: proto.RetrocausalQueueConsumeDelta }
+  | { status: proto.RetrocausalQueueConsumeStatus.kRcqReplaceConsume; current_block_consumed: VarArray<proto.QueueEntry, proto.kRetrocausalQueueBlockEntriesMaxLen> }
+;
+
 export interface RetrocausalQueueDelta {
-  consume: proto.RetrocausalQueueConsumeDelta | null;
+  consume: proto.RetrocausalQueueConsume;
   insert: proto.RetrocausalQueueInsertDelta;
   /** XDR: `QueueEntry observed_concurrent_entries<kMaxConcurrentRcqReadsPerTx>` — max {@link kMaxConcurrentRcqReadsPerTx} elements. */
   observed_concurrent_entries: VarArray<proto.QueueEntry, proto.kMaxConcurrentRcqReadsPerTx>;
@@ -141,14 +155,52 @@ const _RetrocausalQueueInsertDelta: XdrCodec<RetrocausalQueueInsertDelta> = with
   },
 });
 
+const _RetrocausalQueueConsumeStatus: XdrCodec<RetrocausalQueueConsumeStatus> = {
+  encode(w, val) { w.writeInt32(BigInt(val)); },
+  decode(r) { return Number(r.readInt32()) as RetrocausalQueueConsumeStatus; },
+};
+
+const _RetrocausalQueueConsume: XdrCodec<RetrocausalQueueConsume> = withCodecBudget<RetrocausalQueueConsume>({
+  encode(w, val) {
+    w.writeInt32(BigInt(val.status));
+    switch (val.status) {
+      case proto.RetrocausalQueueConsumeStatus.kRcqNoConsume:
+      case proto.RetrocausalQueueConsumeStatus.kRcqReplace:
+        break;
+      case proto.RetrocausalQueueConsumeStatus.kRcqConsume:
+        proto.codec.RetrocausalQueueConsumeDelta.encode(w, val.delta);
+        break;
+      case proto.RetrocausalQueueConsumeStatus.kRcqReplaceConsume:
+        VarArrayCodec(proto.codec.QueueEntry, Number(proto.kRetrocausalQueueBlockEntriesMaxLen)).encode(w, val.current_block_consumed);
+        break;
+    }
+  },
+  decode(r) {
+    const status = Number(r.readInt32());
+    switch (status) {
+      case proto.RetrocausalQueueConsumeStatus.kRcqNoConsume:
+      case proto.RetrocausalQueueConsumeStatus.kRcqReplace:
+        return { status } as RetrocausalQueueConsume;
+      case proto.RetrocausalQueueConsumeStatus.kRcqConsume:
+        const delta = proto.codec.RetrocausalQueueConsumeDelta.decode(r);
+        return { status, delta };
+      case proto.RetrocausalQueueConsumeStatus.kRcqReplaceConsume:
+        const current_block_consumed = VarArrayCodec(proto.codec.QueueEntry, Number(proto.kRetrocausalQueueBlockEntriesMaxLen)).decode(r);
+        return { status, current_block_consumed };
+      default:
+        throw new Error(`Unknown RetrocausalQueueConsume discriminant: ${status}`);
+    }
+  },
+});
+
 const _RetrocausalQueueDelta: XdrCodec<RetrocausalQueueDelta> = withCodecBudget<RetrocausalQueueDelta>({
   encode(w, val) {
-    OptionCodec(_RetrocausalQueueConsumeDelta).encode(w, val.consume);
+    proto.codec.RetrocausalQueueConsume.encode(w, val.consume);
     proto.codec.RetrocausalQueueInsertDelta.encode(w, val.insert);
     VarArrayCodec(proto.codec.QueueEntry, Number(proto.kMaxConcurrentRcqReadsPerTx)).encode(w, val.observed_concurrent_entries);
   },
   decode(r) {
-    const consume = OptionCodec(_RetrocausalQueueConsumeDelta).decode(r);
+    const consume = proto.codec.RetrocausalQueueConsume.decode(r);
     const insert = proto.codec.RetrocausalQueueInsertDelta.decode(r);
     const observed_concurrent_entries = VarArrayCodec(proto.codec.QueueEntry, Number(proto.kMaxConcurrentRcqReadsPerTx)).decode(r);
     return { consume, insert, observed_concurrent_entries };
@@ -162,6 +214,8 @@ export const codec = {
   RetrocausalQueueMetadata: _RetrocausalQueueMetadata,
   RetrocausalQueueConsumeDelta: _RetrocausalQueueConsumeDelta,
   RetrocausalQueueInsertDelta: _RetrocausalQueueInsertDelta,
+  RetrocausalQueueConsumeStatus: _RetrocausalQueueConsumeStatus,
+  RetrocausalQueueConsume: _RetrocausalQueueConsume,
   RetrocausalQueueDelta: _RetrocausalQueueDelta,
 } as const;
 
