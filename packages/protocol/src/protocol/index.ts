@@ -16,6 +16,7 @@ export * from "./standard_asset_events.js";
 export * from "./address_auth.js";
 export * from "./storage_item.js";
 export * from "./precompiles.js";
+export * from "./outbound_queue.js";
 export * from "./header.js";
 export * from "./validator.js";
 export * from "./invoke_flag.js";
@@ -39,6 +40,7 @@ import { codec as standard_asset_events_codec } from "./standard_asset_events.js
 import { codec as address_auth_codec } from "./address_auth.js";
 import { codec as storage_item_codec } from "./storage_item.js";
 import { codec as precompiles_codec } from "./precompiles.js";
+import { codec as outbound_queue_codec } from "./outbound_queue.js";
 import { codec as header_codec } from "./header.js";
 import { codec as validator_codec } from "./validator.js";
 import { codec as invoke_flag_codec } from "./invoke_flag.js";
@@ -66,6 +68,7 @@ function _buildCodec() {
     ...address_auth_codec,
     ...storage_item_codec,
     ...precompiles_codec,
+    ...outbound_queue_codec,
     ...header_codec,
     ...validator_codec,
     ...invoke_flag_codec,

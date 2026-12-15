@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
+// Generated from x23c commit: 570b2cd094819c636f32a5af19c5c5c3d2183375
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -191,6 +191,7 @@ export enum StorageKeyType {
   AuthData = 2,
   Metadata = 3,
   ReplayCache = 4,
+  OutboundQueue = 5,
 }
 
 /** XDR: `typedef opaque StorageKeyContractData[32]` — exactly 32 bytes. */
@@ -206,6 +207,7 @@ export type StorageKey =
   | { key_type: proto.StorageKeyType.AuthData }
   | { key_type: proto.StorageKeyType.Metadata }
   | { key_type: proto.StorageKeyType.ReplayCache }
+  | { key_type: proto.StorageKeyType.OutboundQueue }
 ;
 
 export const kNativeTokenDivisibility = 10_000_000n;
@@ -483,6 +485,8 @@ const _StorageKey: XdrCodec<StorageKey> = withCodecBudget<StorageKey>({
         break;
       case proto.StorageKeyType.ReplayCache:
         break;
+      case proto.StorageKeyType.OutboundQueue:
+        break;
     }
   },
   decode(r) {
@@ -498,6 +502,8 @@ const _StorageKey: XdrCodec<StorageKey> = withCodecBudget<StorageKey>({
       case proto.StorageKeyType.Metadata:
         return { key_type } as StorageKey;
       case proto.StorageKeyType.ReplayCache:
+        return { key_type } as StorageKey;
+      case proto.StorageKeyType.OutboundQueue:
         return { key_type } as StorageKey;
       default:
         throw new Error(`Unknown StorageKey discriminant: ${key_type}`);

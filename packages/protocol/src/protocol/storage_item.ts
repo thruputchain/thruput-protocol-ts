@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: c2dfe3e24f53f122d7a093cedf627066b72db2ae
+// Generated from x23c commit: 570b2cd094819c636f32a5af19c5c5c3d2183375
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, Uint64Codec } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -65,6 +65,7 @@ export enum StorageDeltaType {
   kDeltaTypeAuthDataChange = 6,
   kDeltaTypeDeployContract = 7,
   kDeltaTypeConsumeUniquifier = 8,
+  kDeltaTypeOutboundQueueInsert = 9,
 }
 
 export interface AuthDataChangeSigner {
@@ -96,6 +97,7 @@ export type StorageDelta =
   | { type: proto.StorageDeltaType.kDeltaTypeAuthDataChange; auth_data_change: proto.AuthDataChangeArgs }
   | { type: proto.StorageDeltaType.kDeltaTypeDeployContract; deployed_contract_hash: proto.DeployedContractHash }
   | { type: proto.StorageDeltaType.kDeltaTypeConsumeUniquifier; consume_uniquifier_args: proto.ConsumeUniquifierArgs }
+  | { type: proto.StorageDeltaType.kDeltaTypeOutboundQueueInsert; outbound_inserts: bigint }
 ;
 
 export const kReplayCacheHeightsMaxLen = 4000n;
@@ -337,6 +339,9 @@ const _StorageDelta: XdrCodec<StorageDelta> = withCodecBudget<StorageDelta>({
       case proto.StorageDeltaType.kDeltaTypeConsumeUniquifier:
         proto.codec.ConsumeUniquifierArgs.encode(w, val.consume_uniquifier_args);
         break;
+      case proto.StorageDeltaType.kDeltaTypeOutboundQueueInsert:
+        w.writeUint32(val.outbound_inserts);
+        break;
     }
   },
   decode(r) {
@@ -365,6 +370,9 @@ const _StorageDelta: XdrCodec<StorageDelta> = withCodecBudget<StorageDelta>({
       case proto.StorageDeltaType.kDeltaTypeConsumeUniquifier:
         const consume_uniquifier_args = proto.codec.ConsumeUniquifierArgs.decode(r);
         return { type, consume_uniquifier_args };
+      case proto.StorageDeltaType.kDeltaTypeOutboundQueueInsert:
+        const outbound_inserts = r.readUint32();
+        return { type, outbound_inserts };
       default:
         throw new Error(`Unknown StorageDelta discriminant: ${type}`);
     }
