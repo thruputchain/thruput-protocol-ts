@@ -19,6 +19,7 @@ describe("codec completeness", () => {
       "Invocation", "Transaction", "SignedTransaction",
       "ContractEntrypointID", "Contract",
       "ProposalHeader", "ValidatorID", "NetworkHash",
+      "OutboundHash", "OutboundMessage", "OutboundMessageId",
       "NetworkConfig", "ConfigHashPreimage",
     ];
     for (const key of expected) {
