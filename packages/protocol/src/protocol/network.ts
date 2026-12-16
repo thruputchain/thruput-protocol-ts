@@ -7,8 +7,8 @@ import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, 
 import * as proto from "./index.js";
 
 
-/** XDR: `typedef string ServerAddress<>`. */
-export type ServerAddress = string & { readonly __brand: { readonly ServerAddress: true } };
+/** XDR: `typedef string ServerAddress<260>` — max 260 bytes. */
+export type ServerAddress = VarString<260> & { readonly __brand: { readonly ServerAddress: true } };
 export function serverAddress(val: string): ServerAddress {
   return val as ServerAddress;
 }
@@ -33,8 +33,8 @@ export function protocolCommit(data: Uint8Array): ProtocolCommit {
 //
 
 const _ServerAddress: XdrCodec<ServerAddress> = {
-  encode(w, val) { w.writeString(val, Number(0xFFFFFFFF)); },
-  decode(r) { return serverAddress(r.readString(Number(0xFFFFFFFF))); },
+  encode(w, val) { w.writeString(val, Number(260)); },
+  decode(r) { return serverAddress(r.readString(Number(260))); },
 };
 
 const _UPID: XdrCodec<UPID> = {
