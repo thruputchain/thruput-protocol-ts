@@ -20,6 +20,12 @@ export interface OutboundMessage {
   message_id: proto.OutboundMessageId;
 }
 
+/** XDR: `typedef OutboundMessage OutboundMessageBatch<>`. */
+export type OutboundMessageBatch = proto.OutboundMessage[] & { readonly __brand: { readonly OutboundMessageBatch: true } };
+export function outboundMessageBatch(val: proto.OutboundMessage[]): OutboundMessageBatch {
+  return val as OutboundMessageBatch;
+}
+
 export type OutboundHash = (NonNullable<proto.SHA256Hash> & { readonly __brand: { readonly OutboundHash: true } }) | Extract<proto.SHA256Hash, null>;
 export function outboundHash(val: proto.SHA256Hash): OutboundHash {
   return val as OutboundHash;
@@ -47,11 +53,14 @@ const _OutboundMessage: XdrCodec<OutboundMessage> = withCodecBudget<OutboundMess
   },
 });
 
+const _OutboundMessageBatch = VarArrayCodec(() => proto.codec.OutboundMessage, Number(0xFFFFFFFF)) as XdrCodec<OutboundMessageBatch>;
+
 const _OutboundHash: XdrCodec<OutboundHash> = withCodecBudget(() => proto.codec.SHA256Hash as XdrCodec<OutboundHash>);
 
 export const codec = {
   OutboundMessageId: _OutboundMessageId,
   OutboundMessage: _OutboundMessage,
+  OutboundMessageBatch: _OutboundMessageBatch,
   OutboundHash: _OutboundHash,
 } as const;
 

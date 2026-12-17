@@ -19,10 +19,16 @@ export interface eventexecutor_emit_event_args {
   arg1: proto.TransactionID;
   arg2: proto.TxEventLog;
   arg3: proto.ProposedTransaction;
+  arg4: proto.OutboundMessageBatch;
+}
+
+export interface EventBlockRoots {
+  events_hash: proto.EventsHash;
+  outbound_hash: proto.OutboundHash;
 }
 
 export type EventBlockResult =
-  | { error: proto.RPCError.kRPCNone; root_hash: proto.SHA256Hash }
+  | { error: proto.RPCError.kRPCNone; roots: proto.EventBlockRoots }
   | { error: number }
 ;
 
@@ -60,13 +66,27 @@ const _eventexecutor_emit_event_args: XdrCodec<eventexecutor_emit_event_args> = 
     proto.codec.TransactionID.encode(w, val.arg1);
     proto.codec.TxEventLog.encode(w, val.arg2);
     proto.codec.ProposedTransaction.encode(w, val.arg3);
+    proto.codec.OutboundMessageBatch.encode(w, val.arg4);
   },
   decode(r) {
     const arg0 = proto.codec.BlockID.decode(r);
     const arg1 = proto.codec.TransactionID.decode(r);
     const arg2 = proto.codec.TxEventLog.decode(r);
     const arg3 = proto.codec.ProposedTransaction.decode(r);
-    return { arg0, arg1, arg2, arg3 };
+    const arg4 = proto.codec.OutboundMessageBatch.decode(r);
+    return { arg0, arg1, arg2, arg3, arg4 };
+  },
+});
+
+const _EventBlockRoots: XdrCodec<EventBlockRoots> = withCodecBudget<EventBlockRoots>({
+  encode(w, val) {
+    proto.codec.EventsHash.encode(w, val.events_hash);
+    proto.codec.OutboundHash.encode(w, val.outbound_hash);
+  },
+  decode(r) {
+    const events_hash = proto.codec.EventsHash.decode(r);
+    const outbound_hash = proto.codec.OutboundHash.decode(r);
+    return { events_hash, outbound_hash };
   },
 });
 
@@ -76,11 +96,11 @@ const _EventBlockResult: XdrCodec<EventBlockResult> = withCodecBudget<EventBlock
     switch (val.error) {
       case proto.RPCError.kRPCNone:
       {
-        const v = val as { error: number; root_hash: proto.SHA256Hash };
-        if (v.root_hash === undefined) {
-          throw new Error("EventBlockResult encode: root_hash is undefined");
+        const v = val as { error: number; roots: proto.EventBlockRoots };
+        if (v.roots === undefined) {
+          throw new Error("EventBlockResult encode: roots is undefined");
         }
-        proto.codec.SHA256Hash.encode(w, v.root_hash);
+        proto.codec.EventBlockRoots.encode(w, v.roots);
         break;
       }
     }
@@ -89,8 +109,8 @@ const _EventBlockResult: XdrCodec<EventBlockResult> = withCodecBudget<EventBlock
     const error = Number(r.readInt32());
     switch (error) {
       case proto.RPCError.kRPCNone:
-        const root_hash = proto.codec.SHA256Hash.decode(r);
-        return { error, root_hash };
+        const roots = proto.codec.EventBlockRoots.decode(r);
+        return { error, roots };
       default:
         return { error };
     }
@@ -122,6 +142,7 @@ const _eventsched_commit_block_args: XdrCodec<eventsched_commit_block_args> = wi
 });
 
 export const codec = {
+  EventBlockRoots: _EventBlockRoots,
   EventBlockResult: _EventBlockResult,
 } as const;
 
