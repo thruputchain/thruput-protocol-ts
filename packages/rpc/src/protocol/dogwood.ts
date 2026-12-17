@@ -7,14 +7,22 @@ import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, 
 import * as proto from "./index.js";
 
 
+export const kDogwoodMaxRouteNodes = 1000n;
+/**
+ * Type-level value of {@link kDogwoodMaxRouteNodes}, for use in array-bound positions.
+ * @hidden
+ */
+export type kDogwoodMaxRouteNodes = 1000;
+
 export interface DogwoodTreeNode {
   node: proto.ValidatorID;
   num_children: proto.DogwoodInt32;
 }
 
-/** XDR: `typedef DogwoodTreeNode DogwoodTree<>`. */
-export type DogwoodTree = proto.DogwoodTreeNode[] & { readonly __brand: { readonly DogwoodTree: true } };
+/** XDR: `typedef DogwoodTreeNode DogwoodTree<kDogwoodMaxRouteNodes>` — max {@link kDogwoodMaxRouteNodes} elements. */
+export type DogwoodTree = VarArray<proto.DogwoodTreeNode, proto.kDogwoodMaxRouteNodes> & { readonly __brand: { readonly DogwoodTree: true } };
 export function dogwoodTree(val: proto.DogwoodTreeNode[]): DogwoodTree {
+  if (val.length > Number(proto.kDogwoodMaxRouteNodes)) throw new Error(`DogwoodTree exceeds max length kDogwoodMaxRouteNodes, got ${val.length}`);
   return val as DogwoodTree;
 }
 
@@ -23,24 +31,9 @@ export function dogwoodTreeHash(val: proto.SHA256Hash): DogwoodTreeHash {
   return val as DogwoodTreeHash;
 }
 
-export type DogwoodStreamID = (NonNullable<proto.DogwoodInt64> & { readonly __brand: { readonly DogwoodStreamID: true } }) | Extract<proto.DogwoodInt64, null>;
-export function dogwoodStreamID(val: proto.DogwoodInt64): DogwoodStreamID {
-  return val as DogwoodStreamID;
-}
-
 export type DogwoodTransmissionID = (NonNullable<proto.DogwoodInt64> & { readonly __brand: { readonly DogwoodTransmissionID: true } }) | Extract<proto.DogwoodInt64, null>;
 export function dogwoodTransmissionID(val: proto.DogwoodInt64): DogwoodTransmissionID {
   return val as DogwoodTransmissionID;
-}
-
-export interface DogwoodStream {
-  source_id: proto.ValidatorID;
-  stream_id: proto.DogwoodStreamID;
-}
-
-export interface DogwoodRoute {
-  route_hash: proto.DogwoodTreeHash | null;
-  route_tree: proto.DogwoodTree | null;
 }
 
 export enum DogwoodTransmissionType {
@@ -48,9 +41,27 @@ export enum DogwoodTransmissionType {
   DogwoodTransmissionRoute = 1,
 }
 
+export type DogwoodRoute =
+  | { type: proto.DogwoodTransmissionType.DogwoodTransmissionPayload; route_hash: proto.DogwoodTreeHash }
+  | { type: proto.DogwoodTransmissionType.DogwoodTransmissionRoute; route_tree: proto.DogwoodTree }
+;
+
+export const kDogwoodMaxPayloadBytes = 1000000000n;
+/**
+ * Type-level value of {@link kDogwoodMaxPayloadBytes}, for use in array-bound positions.
+ * @hidden
+ */
+export type kDogwoodMaxPayloadBytes = 1000000000;
+
+export const kDogwoodMaxChunkBytes = 500000n;
+/**
+ * Type-level value of {@link kDogwoodMaxChunkBytes}, for use in array-bound positions.
+ * @hidden
+ */
+export type kDogwoodMaxChunkBytes = 500000;
+
 export interface DogwoodTransmission {
   transmission_id: proto.DogwoodTransmissionID;
-  type: proto.DogwoodTransmissionType;
   num_payload_bytes: proto.DogwoodInt64;
   num_payload_sheaves: proto.DogwoodInt32;
   num_parity_sheaves: proto.DogwoodInt32;
@@ -61,8 +72,8 @@ export interface DogwoodTransmission {
 export interface DogwoodChunk {
   sheaf_index: proto.DogwoodInt32;
   chunk_index: proto.DogwoodInt32;
-  /** XDR: `opaque chunk<>`. */
-  chunk: Uint8Array;
+  /** XDR: `opaque chunk<kDogwoodMaxChunkBytes>` — max {@link kDogwoodMaxChunkBytes} bytes. */
+  chunk: VarBytes<proto.kDogwoodMaxChunkBytes>;
 }
 
 export interface DogwoodPackage {
@@ -71,7 +82,7 @@ export interface DogwoodPackage {
 }
 
 export interface DogwoodDelivery {
-  stream: proto.DogwoodStream;
+  source_id: proto.ValidatorID;
   route: proto.DogwoodRoute;
   pkg: proto.DogwoodPackage;
 }
@@ -104,47 +115,47 @@ const _DogwoodTreeNode: XdrCodec<DogwoodTreeNode> = withCodecBudget<DogwoodTreeN
   },
 });
 
-const _DogwoodTree = VarArrayCodec(() => proto.codec.DogwoodTreeNode, Number(0xFFFFFFFF)) as XdrCodec<DogwoodTree>;
+const _DogwoodTree = VarArrayCodec(() => proto.codec.DogwoodTreeNode, Number(proto.kDogwoodMaxRouteNodes)) as XdrCodec<DogwoodTree>;
 
 const _DogwoodTreeHash: XdrCodec<DogwoodTreeHash> = withCodecBudget(() => proto.codec.SHA256Hash as XdrCodec<DogwoodTreeHash>);
 
-const _DogwoodStreamID: XdrCodec<DogwoodStreamID> = withCodecBudget(() => proto.codec.DogwoodInt64 as XdrCodec<DogwoodStreamID>);
-
 const _DogwoodTransmissionID: XdrCodec<DogwoodTransmissionID> = withCodecBudget(() => proto.codec.DogwoodInt64 as XdrCodec<DogwoodTransmissionID>);
-
-const _DogwoodStream: XdrCodec<DogwoodStream> = withCodecBudget<DogwoodStream>({
-  encode(w, val) {
-    proto.codec.ValidatorID.encode(w, val.source_id);
-    proto.codec.DogwoodStreamID.encode(w, val.stream_id);
-  },
-  decode(r) {
-    const source_id = proto.codec.ValidatorID.decode(r);
-    const stream_id = proto.codec.DogwoodStreamID.decode(r);
-    return { source_id, stream_id };
-  },
-});
-
-const _DogwoodRoute: XdrCodec<DogwoodRoute> = withCodecBudget<DogwoodRoute>({
-  encode(w, val) {
-    OptionCodec(_DogwoodTreeHash).encode(w, val.route_hash);
-    OptionCodec(_DogwoodTree).encode(w, val.route_tree);
-  },
-  decode(r) {
-    const route_hash = OptionCodec(_DogwoodTreeHash).decode(r);
-    const route_tree = OptionCodec(_DogwoodTree).decode(r);
-    return { route_hash, route_tree };
-  },
-});
 
 const _DogwoodTransmissionType: XdrCodec<DogwoodTransmissionType> = {
   encode(w, val) { w.writeInt32(BigInt(val)); },
   decode(r) { return Number(r.readInt32()) as DogwoodTransmissionType; },
 };
 
+const _DogwoodRoute: XdrCodec<DogwoodRoute> = withCodecBudget<DogwoodRoute>({
+  encode(w, val) {
+    w.writeInt32(BigInt(val.type));
+    switch (val.type) {
+      case proto.DogwoodTransmissionType.DogwoodTransmissionPayload:
+        proto.codec.DogwoodTreeHash.encode(w, val.route_hash);
+        break;
+      case proto.DogwoodTransmissionType.DogwoodTransmissionRoute:
+        proto.codec.DogwoodTree.encode(w, val.route_tree);
+        break;
+    }
+  },
+  decode(r) {
+    const type = Number(r.readInt32());
+    switch (type) {
+      case proto.DogwoodTransmissionType.DogwoodTransmissionPayload:
+        const route_hash = proto.codec.DogwoodTreeHash.decode(r);
+        return { type, route_hash };
+      case proto.DogwoodTransmissionType.DogwoodTransmissionRoute:
+        const route_tree = proto.codec.DogwoodTree.decode(r);
+        return { type, route_tree };
+      default:
+        throw new Error(`Unknown DogwoodRoute discriminant: ${type}`);
+    }
+  },
+});
+
 const _DogwoodTransmission: XdrCodec<DogwoodTransmission> = withCodecBudget<DogwoodTransmission>({
   encode(w, val) {
     proto.codec.DogwoodTransmissionID.encode(w, val.transmission_id);
-    proto.codec.DogwoodTransmissionType.encode(w, val.type);
     proto.codec.DogwoodInt64.encode(w, val.num_payload_bytes);
     proto.codec.DogwoodInt32.encode(w, val.num_payload_sheaves);
     proto.codec.DogwoodInt32.encode(w, val.num_parity_sheaves);
@@ -153,13 +164,12 @@ const _DogwoodTransmission: XdrCodec<DogwoodTransmission> = withCodecBudget<Dogw
   },
   decode(r) {
     const transmission_id = proto.codec.DogwoodTransmissionID.decode(r);
-    const type = proto.codec.DogwoodTransmissionType.decode(r);
     const num_payload_bytes = proto.codec.DogwoodInt64.decode(r);
     const num_payload_sheaves = proto.codec.DogwoodInt32.decode(r);
     const num_parity_sheaves = proto.codec.DogwoodInt32.decode(r);
     const max_bytes_per_chunk = proto.codec.DogwoodInt32.decode(r);
     const shuffle_seed = proto.codec.DogwoodInt32.decode(r);
-    return { transmission_id, type, num_payload_bytes, num_payload_sheaves, num_parity_sheaves, max_bytes_per_chunk, shuffle_seed };
+    return { transmission_id, num_payload_bytes, num_payload_sheaves, num_parity_sheaves, max_bytes_per_chunk, shuffle_seed };
   },
 });
 
@@ -167,12 +177,12 @@ const _DogwoodChunk: XdrCodec<DogwoodChunk> = withCodecBudget<DogwoodChunk>({
   encode(w, val) {
     proto.codec.DogwoodInt32.encode(w, val.sheaf_index);
     proto.codec.DogwoodInt32.encode(w, val.chunk_index);
-    w.writeVarOpaque(val.chunk, Number(0xFFFFFFFF));
+    w.writeVarOpaque(val.chunk, Number(proto.kDogwoodMaxChunkBytes));
   },
   decode(r) {
     const sheaf_index = proto.codec.DogwoodInt32.decode(r);
     const chunk_index = proto.codec.DogwoodInt32.decode(r);
-    const chunk = r.readVarOpaque(Number(0xFFFFFFFF));
+    const chunk = r.readVarOpaque(Number(proto.kDogwoodMaxChunkBytes));
     return { sheaf_index, chunk_index, chunk };
   },
 });
@@ -191,15 +201,15 @@ const _DogwoodPackage: XdrCodec<DogwoodPackage> = withCodecBudget<DogwoodPackage
 
 const _DogwoodDelivery: XdrCodec<DogwoodDelivery> = withCodecBudget<DogwoodDelivery>({
   encode(w, val) {
-    proto.codec.DogwoodStream.encode(w, val.stream);
+    proto.codec.ValidatorID.encode(w, val.source_id);
     proto.codec.DogwoodRoute.encode(w, val.route);
     proto.codec.DogwoodPackage.encode(w, val.pkg);
   },
   decode(r) {
-    const stream = proto.codec.DogwoodStream.decode(r);
+    const source_id = proto.codec.ValidatorID.decode(r);
     const route = proto.codec.DogwoodRoute.decode(r);
     const pkg = proto.codec.DogwoodPackage.decode(r);
-    return { stream, route, pkg };
+    return { source_id, route, pkg };
   },
 });
 
@@ -229,11 +239,9 @@ export const codec = {
   DogwoodTreeNode: _DogwoodTreeNode,
   DogwoodTree: _DogwoodTree,
   DogwoodTreeHash: _DogwoodTreeHash,
-  DogwoodStreamID: _DogwoodStreamID,
   DogwoodTransmissionID: _DogwoodTransmissionID,
-  DogwoodStream: _DogwoodStream,
-  DogwoodRoute: _DogwoodRoute,
   DogwoodTransmissionType: _DogwoodTransmissionType,
+  DogwoodRoute: _DogwoodRoute,
   DogwoodTransmission: _DogwoodTransmission,
   DogwoodChunk: _DogwoodChunk,
   DogwoodPackage: _DogwoodPackage,
