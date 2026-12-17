@@ -7,21 +7,20 @@ import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, 
 import * as proto from "./index.js";
 
 
+export interface DogwoodTreeNode {
+  node: proto.ValidatorID;
+  num_children: proto.DogwoodInt32;
+}
+
+/** XDR: `typedef DogwoodTreeNode DogwoodTree<>`. */
+export type DogwoodTree = proto.DogwoodTreeNode[] & { readonly __brand: { readonly DogwoodTree: true } };
+export function dogwoodTree(val: proto.DogwoodTreeNode[]): DogwoodTree {
+  return val as DogwoodTree;
+}
+
 export type DogwoodTreeHash = (NonNullable<proto.SHA256Hash> & { readonly __brand: { readonly DogwoodTreeHash: true } }) | Extract<proto.SHA256Hash, null>;
 export function dogwoodTreeHash(val: proto.SHA256Hash): DogwoodTreeHash {
   return val as DogwoodTreeHash;
-}
-
-export interface DogwoodTreeNode {
-  node: proto.ValidatorID;
-  /** XDR: `DogwoodTreeHash children<>`. */
-  children: proto.DogwoodTreeHash[];
-}
-
-/** XDR: `typedef DogwoodTreeNode DogwoodTreeNodes<>`. */
-export type DogwoodTreeNodes = proto.DogwoodTreeNode[] & { readonly __brand: { readonly DogwoodTreeNodes: true } };
-export function dogwoodTreeNodes(val: proto.DogwoodTreeNode[]): DogwoodTreeNodes {
-  return val as DogwoodTreeNodes;
 }
 
 export type DogwoodStreamID = (NonNullable<proto.DogwoodInt64> & { readonly __brand: { readonly DogwoodStreamID: true } }) | Extract<proto.DogwoodInt64, null>;
@@ -41,7 +40,7 @@ export interface DogwoodStream {
 
 export interface DogwoodRoute {
   route_hash: proto.DogwoodTreeHash | null;
-  route_nodes: proto.DogwoodTreeNodes | null;
+  route_tree: proto.DogwoodTree | null;
 }
 
 export enum DogwoodTransmissionType {
@@ -78,8 +77,8 @@ export interface DogwoodDelivery {
 }
 
 export interface DogwoodRouting {
-  /** XDR: `DogwoodTreeNodes routes<>`. */
-  routes: proto.DogwoodTreeNodes[];
+  /** XDR: `DogwoodTree routes<>`. */
+  routes: proto.DogwoodTree[];
 }
 
 export interface DogwoodDeliveryEnvelope {
@@ -93,21 +92,21 @@ export interface DogwoodDeliveryEnvelope {
 // XDR Codecs below this point
 //
 
-const _DogwoodTreeHash: XdrCodec<DogwoodTreeHash> = withCodecBudget(() => proto.codec.SHA256Hash as XdrCodec<DogwoodTreeHash>);
-
 const _DogwoodTreeNode: XdrCodec<DogwoodTreeNode> = withCodecBudget<DogwoodTreeNode>({
   encode(w, val) {
     proto.codec.ValidatorID.encode(w, val.node);
-    VarArrayCodec(proto.codec.DogwoodTreeHash, Number(0xFFFFFFFF)).encode(w, val.children);
+    proto.codec.DogwoodInt32.encode(w, val.num_children);
   },
   decode(r) {
     const node = proto.codec.ValidatorID.decode(r);
-    const children = VarArrayCodec(proto.codec.DogwoodTreeHash, Number(0xFFFFFFFF)).decode(r);
-    return { node, children };
+    const num_children = proto.codec.DogwoodInt32.decode(r);
+    return { node, num_children };
   },
 });
 
-const _DogwoodTreeNodes = VarArrayCodec(() => proto.codec.DogwoodTreeNode, Number(0xFFFFFFFF)) as XdrCodec<DogwoodTreeNodes>;
+const _DogwoodTree = VarArrayCodec(() => proto.codec.DogwoodTreeNode, Number(0xFFFFFFFF)) as XdrCodec<DogwoodTree>;
+
+const _DogwoodTreeHash: XdrCodec<DogwoodTreeHash> = withCodecBudget(() => proto.codec.SHA256Hash as XdrCodec<DogwoodTreeHash>);
 
 const _DogwoodStreamID: XdrCodec<DogwoodStreamID> = withCodecBudget(() => proto.codec.DogwoodInt64 as XdrCodec<DogwoodStreamID>);
 
@@ -128,12 +127,12 @@ const _DogwoodStream: XdrCodec<DogwoodStream> = withCodecBudget<DogwoodStream>({
 const _DogwoodRoute: XdrCodec<DogwoodRoute> = withCodecBudget<DogwoodRoute>({
   encode(w, val) {
     OptionCodec(_DogwoodTreeHash).encode(w, val.route_hash);
-    OptionCodec(_DogwoodTreeNodes).encode(w, val.route_nodes);
+    OptionCodec(_DogwoodTree).encode(w, val.route_tree);
   },
   decode(r) {
     const route_hash = OptionCodec(_DogwoodTreeHash).decode(r);
-    const route_nodes = OptionCodec(_DogwoodTreeNodes).decode(r);
-    return { route_hash, route_nodes };
+    const route_tree = OptionCodec(_DogwoodTree).decode(r);
+    return { route_hash, route_tree };
   },
 });
 
@@ -206,10 +205,10 @@ const _DogwoodDelivery: XdrCodec<DogwoodDelivery> = withCodecBudget<DogwoodDeliv
 
 const _DogwoodRouting: XdrCodec<DogwoodRouting> = withCodecBudget<DogwoodRouting>({
   encode(w, val) {
-    VarArrayCodec(proto.codec.DogwoodTreeNodes, Number(0xFFFFFFFF)).encode(w, val.routes);
+    VarArrayCodec(proto.codec.DogwoodTree, Number(0xFFFFFFFF)).encode(w, val.routes);
   },
   decode(r) {
-    const routes = VarArrayCodec(proto.codec.DogwoodTreeNodes, Number(0xFFFFFFFF)).decode(r);
+    const routes = VarArrayCodec(proto.codec.DogwoodTree, Number(0xFFFFFFFF)).decode(r);
     return { routes };
   },
 });
@@ -227,9 +226,9 @@ const _DogwoodDeliveryEnvelope: XdrCodec<DogwoodDeliveryEnvelope> = withCodecBud
 });
 
 export const codec = {
-  DogwoodTreeHash: _DogwoodTreeHash,
   DogwoodTreeNode: _DogwoodTreeNode,
-  DogwoodTreeNodes: _DogwoodTreeNodes,
+  DogwoodTree: _DogwoodTree,
+  DogwoodTreeHash: _DogwoodTreeHash,
   DogwoodStreamID: _DogwoodStreamID,
   DogwoodTransmissionID: _DogwoodTransmissionID,
   DogwoodStream: _DogwoodStream,
