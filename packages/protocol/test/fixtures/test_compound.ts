@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 // Compound test types — reference base types via proto barrel.
 // Not part of the protocol — used only by the test suite.
@@ -11,7 +11,7 @@ import * as proto from "./index.js";
 
 
 export interface TestPerson {
-  /** XDR: `string name<256>` — max 256 bytes. */
+  /** XDR: `string name<256>` (max 256 bytes). */
   name: VarString<256>;
   id: proto.TestHash;
   location: proto.TestPoint;

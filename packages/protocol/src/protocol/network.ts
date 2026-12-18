@@ -1,26 +1,26 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
 
 
-/** XDR: `typedef string ServerAddress<260>` — max 260 bytes. */
+/** XDR: `typedef string ServerAddress<260>` (max 260 bytes). */
 export type ServerAddress = VarString<260> & { readonly __brand: { readonly ServerAddress: true } };
 export function serverAddress(val: string): ServerAddress {
   return val as ServerAddress;
 }
 
-/** XDR: `typedef opaque UPID[8]` — exactly 8 bytes. */
+/** XDR: `typedef opaque UPID[8]` (exactly 8 bytes). */
 export type UPID = FixedBytes<8> & { readonly __brand: { readonly UPID: true } };
 export function upid(data: Uint8Array): UPID {
   if (data.length !== 8) throw new Error(`UPID must be exactly 8 bytes, got ${data.length}`);
   return data as UPID;
 }
 
-/** XDR: `typedef opaque ProtocolCommit[20]` — exactly 20 bytes. */
+/** XDR: `typedef opaque ProtocolCommit[20]` (exactly 20 bytes). */
 export type ProtocolCommit = FixedBytes<20> & { readonly __brand: { readonly ProtocolCommit: true } };
 export function protocolCommit(data: Uint8Array): ProtocolCommit {
   if (data.length !== 20) throw new Error(`ProtocolCommit must be exactly 20 bytes, got ${data.length}`);

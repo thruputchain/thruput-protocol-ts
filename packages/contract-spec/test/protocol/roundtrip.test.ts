@@ -48,13 +48,20 @@ describe("contract-spec AST codecs: roundtrip", () => {
       { v: ContractTypeKind.Void },
       { v: ContractTypeKind.Bool },
       { v: ContractTypeKind.I128 },
-      { v: ContractTypeKind.String },
+      { v: ContractTypeKind.String, max_len: 0n },
+      { v: ContractTypeKind.String, max_len: 0xffff_ffffn },
       { v: ContractTypeKind.Address },
       { v: ContractTypeKind.Named, named: { name: specId("MyStruct"), args: [] } },
       { v: ContractTypeKind.Opaque },
     ];
     for (const val of variants) {
       expect(deserialize(serialize(val, codec.ContractType), codec.ContractType)).toEqual(val);
+    }
+  });
+
+  it("rejects a string without its byte limit and the retired Bytes tag", () => {
+    for (const tag of [8, 9]) {
+      expect(() => deserialize(Uint8Array.of(0, 0, 0, tag), codec.ContractType)).toThrow();
     }
   });
 
@@ -171,7 +178,7 @@ describe("contract-spec AST codecs: roundtrip", () => {
           name: contractSpecString("Counter"),
           vers: contractSpecString("1.0.0"),
           throws: [
-            { selector: 7n, ty: { v: ContractTypeKind.String } },
+            { selector: 7n, ty: { v: ContractTypeKind.String, max_len: 64n } },
           ],
           methods: [
             {

@@ -1,14 +1,14 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
 
 
 
-/** XDR: `typedef opaque OutboundMessageId[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque OutboundMessageId[32]` (exactly 32 bytes). */
 export type OutboundMessageId = FixedBytes<32> & { readonly __brand: { readonly OutboundMessageId: true } };
 export function outboundMessageId(data: Uint8Array): OutboundMessageId {
   if (data.length !== 32) throw new Error(`OutboundMessageId must be exactly 32 bytes, got ${data.length}`);

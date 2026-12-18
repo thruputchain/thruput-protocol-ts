@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -29,7 +29,7 @@ export const kAuthTokenMaxChildNodes = 4n;
  */
 export type kAuthTokenMaxChildNodes = 4;
 
-/** XDR: `typedef opaque AuthTokenPayload<kAuthTokenMaxLen>` — max {@link kAuthTokenMaxLen} bytes. */
+/** XDR: `typedef opaque AuthTokenPayload<kAuthTokenMaxLen>` (max {@link kAuthTokenMaxLen} bytes). */
 export type AuthTokenPayload = VarBytes<proto.kAuthTokenMaxLen> & { readonly __brand: { readonly AuthTokenPayload: true } };
 export function authTokenPayload(data: Uint8Array): AuthTokenPayload {
   if (data.length > Number(proto.kAuthTokenMaxLen)) throw new Error(`AuthTokenPayload exceeds max length kAuthTokenMaxLen, got ${data.length}`);
@@ -39,7 +39,7 @@ export function authTokenPayload(data: Uint8Array): AuthTokenPayload {
 export interface AuthTokenNode {
   consumer_address: proto.ContractAddress;
   payload: proto.AuthTokenPayload;
-  /** XDR: `AuthTokenNode child_nodes<kAuthTokenMaxChildNodes>` — max {@link kAuthTokenMaxChildNodes} elements. */
+  /** XDR: `AuthTokenNode child_nodes<kAuthTokenMaxChildNodes>` (max {@link kAuthTokenMaxChildNodes} elements). */
   child_nodes: VarArray<proto.AuthTokenNode, proto.kAuthTokenMaxChildNodes>;
 }
 

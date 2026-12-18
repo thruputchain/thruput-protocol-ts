@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, Uint64Codec } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -31,7 +31,7 @@ export const kDefaultMaxBytestringLen = 4096n;
  */
 export type kDefaultMaxBytestringLen = 4096;
 
-/** XDR: `typedef opaque Bytestring<kBytestringCeilingLen>` — max {@link kBytestringCeilingLen} bytes. */
+/** XDR: `typedef opaque Bytestring<kBytestringCeilingLen>` (max {@link kBytestringCeilingLen} bytes). */
 export type Bytestring = VarBytes<proto.kBytestringCeilingLen> & { readonly __brand: { readonly Bytestring: true } };
 export function bytestring(data: Uint8Array): Bytestring {
   if (data.length > Number(proto.kBytestringCeilingLen)) throw new Error(`Bytestring exceeds max length kBytestringCeilingLen, got ${data.length}`);
@@ -74,7 +74,7 @@ export interface AuthDataChangeSigner {
 }
 
 export interface AuthDataChangeArgs {
-  /** XDR: `AuthDataChangeSigner auth_data_change_signers<kMaxSigners>` — max {@link kMaxSigners} elements. */
+  /** XDR: `AuthDataChangeSigner auth_data_change_signers<kMaxSigners>` (max {@link kMaxSigners} elements). */
   auth_data_change_signers: VarArray<proto.AuthDataChangeSigner, proto.kMaxSigners>;
   new_required_weight: proto.Weight | null;
 }
@@ -121,12 +121,12 @@ export interface ReplayCacheHeightCount {
 
 export interface ReplayCacheMetadata {
   size: bigint;
-  /** XDR: `ReplayCacheHeightCount heights<kReplayCacheNoncesMaxLen>` — max {@link kReplayCacheNoncesMaxLen} elements. */
+  /** XDR: `ReplayCacheHeightCount heights<kReplayCacheNoncesMaxLen>` (max {@link kReplayCacheNoncesMaxLen} elements). */
   heights: VarArray<proto.ReplayCacheHeightCount, proto.kReplayCacheNoncesMaxLen>;
 }
 
 export interface ReplayCacheData {
-  /** XDR: `unsigned hyper nonces<kReplayCacheNoncesMaxLen>` — max {@link kReplayCacheNoncesMaxLen} elements. */
+  /** XDR: `unsigned hyper nonces<kReplayCacheNoncesMaxLen>` (max {@link kReplayCacheNoncesMaxLen} elements). */
   nonces: VarArray<bigint, proto.kReplayCacheNoncesMaxLen>;
 }
 

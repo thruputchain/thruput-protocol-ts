@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -15,7 +15,7 @@ export const kQueueEntryMaxLen = 256n;
  */
 export type kQueueEntryMaxLen = 256;
 
-/** XDR: `typedef opaque QueueEntry<kQueueEntryMaxLen>` — max {@link kQueueEntryMaxLen} bytes. */
+/** XDR: `typedef opaque QueueEntry<kQueueEntryMaxLen>` (max {@link kQueueEntryMaxLen} bytes). */
 export type QueueEntry = VarBytes<proto.kQueueEntryMaxLen> & { readonly __brand: { readonly QueueEntry: true } };
 export function queueEntry(data: Uint8Array): QueueEntry {
   if (data.length > Number(proto.kQueueEntryMaxLen)) throw new Error(`QueueEntry exceeds max length kQueueEntryMaxLen, got ${data.length}`);
@@ -55,12 +55,12 @@ export interface RetrocausalQueueMetadata {
 
 export interface RetrocausalQueueConsumeDelta {
   past_block_consume: proto.RetrocausalQueuePastBlockConsumeDelta;
-  /** XDR: `QueueEntry current_block_consumed<kRetrocausalQueueBlockEntriesMaxLen>` — max {@link kRetrocausalQueueBlockEntriesMaxLen} elements. */
+  /** XDR: `QueueEntry current_block_consumed<kRetrocausalQueueBlockEntriesMaxLen>` (max {@link kRetrocausalQueueBlockEntriesMaxLen} elements). */
   current_block_consumed: VarArray<proto.QueueEntry, proto.kRetrocausalQueueBlockEntriesMaxLen>;
 }
 
 export interface RetrocausalQueueInsertDelta {
-  /** XDR: `QueueEntry added_entries<kRetrocausalQueueBlockEntriesMaxLen>` — max {@link kRetrocausalQueueBlockEntriesMaxLen} elements. */
+  /** XDR: `QueueEntry added_entries<kRetrocausalQueueBlockEntriesMaxLen>` (max {@link kRetrocausalQueueBlockEntriesMaxLen} elements). */
   added_entries: VarArray<proto.QueueEntry, proto.kRetrocausalQueueBlockEntriesMaxLen>;
 }
 
@@ -81,7 +81,7 @@ export type RetrocausalQueueConsume =
 export interface RetrocausalQueueDelta {
   consume: proto.RetrocausalQueueConsume;
   insert: proto.RetrocausalQueueInsertDelta;
-  /** XDR: `QueueEntry observed_concurrent_entries<kMaxConcurrentRcqReadsPerTx>` — max {@link kMaxConcurrentRcqReadsPerTx} elements. */
+  /** XDR: `QueueEntry observed_concurrent_entries<kMaxConcurrentRcqReadsPerTx>` (max {@link kMaxConcurrentRcqReadsPerTx} elements). */
   observed_concurrent_entries: VarArray<proto.QueueEntry, proto.kMaxConcurrentRcqReadsPerTx>;
 }
 

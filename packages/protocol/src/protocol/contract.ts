@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -60,7 +60,7 @@ export interface ContractDeploymentHashPreimage {
   contract_hash: proto.SHA256Hash;
 }
 
-/** XDR: `typedef opaque ContractEntrypointID[8]` — exactly 8 bytes. */
+/** XDR: `typedef opaque ContractEntrypointID[8]` (exactly 8 bytes). */
 export type ContractEntrypointID = FixedBytes<8> & { readonly __brand: { readonly ContractEntrypointID: true } };
 export function contractEntrypointID(data: Uint8Array): ContractEntrypointID {
   if (data.length !== 8) throw new Error(`ContractEntrypointID must be exactly 8 bytes, got ${data.length}`);

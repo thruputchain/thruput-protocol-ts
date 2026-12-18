@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -19,7 +19,7 @@ export interface DogwoodTreeNode {
   num_children: proto.DogwoodInt32;
 }
 
-/** XDR: `typedef DogwoodTreeNode DogwoodTree<kDogwoodMaxRouteNodes>` — max {@link kDogwoodMaxRouteNodes} elements. */
+/** XDR: `typedef DogwoodTreeNode DogwoodTree<kDogwoodMaxRouteNodes>` (max {@link kDogwoodMaxRouteNodes} elements). */
 export type DogwoodTree = VarArray<proto.DogwoodTreeNode, proto.kDogwoodMaxRouteNodes> & { readonly __brand: { readonly DogwoodTree: true } };
 export function dogwoodTree(val: proto.DogwoodTreeNode[]): DogwoodTree {
   if (val.length > Number(proto.kDogwoodMaxRouteNodes)) throw new Error(`DogwoodTree exceeds max length kDogwoodMaxRouteNodes, got ${val.length}`);
@@ -72,7 +72,7 @@ export interface DogwoodTransmission {
 export interface DogwoodChunk {
   sheaf_index: proto.DogwoodInt32;
   chunk_index: proto.DogwoodInt32;
-  /** XDR: `opaque chunk<kDogwoodMaxChunkBytes>` — max {@link kDogwoodMaxChunkBytes} bytes. */
+  /** XDR: `opaque chunk<kDogwoodMaxChunkBytes>` (max {@link kDogwoodMaxChunkBytes} bytes). */
   chunk: VarBytes<proto.kDogwoodMaxChunkBytes>;
 }
 

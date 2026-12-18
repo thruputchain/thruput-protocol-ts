@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -42,56 +42,56 @@ export function gasAmount(val: bigint): GasAmount {
   return val as GasAmount;
 }
 
-/** XDR: `typedef opaque Ed25519Signature[64]` — exactly 64 bytes. */
+/** XDR: `typedef opaque Ed25519Signature[64]` (exactly 64 bytes). */
 export type Ed25519Signature = FixedBytes<64> & { readonly __brand: { readonly Ed25519Signature: true } };
 export function ed25519Signature(data: Uint8Array): Ed25519Signature {
   if (data.length !== 64) throw new Error(`Ed25519Signature must be exactly 64 bytes, got ${data.length}`);
   return data as Ed25519Signature;
 }
 
-/** XDR: `typedef opaque Ristretto255Point[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque Ristretto255Point[32]` (exactly 32 bytes). */
 export type Ristretto255Point = FixedBytes<32> & { readonly __brand: { readonly Ristretto255Point: true } };
 export function ristretto255Point(data: Uint8Array): Ristretto255Point {
   if (data.length !== 32) throw new Error(`Ristretto255Point must be exactly 32 bytes, got ${data.length}`);
   return data as Ristretto255Point;
 }
 
-/** XDR: `typedef opaque U256Le[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque U256Le[32]` (exactly 32 bytes). */
 export type U256Le = FixedBytes<32> & { readonly __brand: { readonly U256Le: true } };
 export function u256Le(data: Uint8Array): U256Le {
   if (data.length !== 32) throw new Error(`U256Le must be exactly 32 bytes, got ${data.length}`);
   return data as U256Le;
 }
 
-/** XDR: `typedef opaque Ed25519PublicKey[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque Ed25519PublicKey[32]` (exactly 32 bytes). */
 export type Ed25519PublicKey = FixedBytes<32> & { readonly __brand: { readonly Ed25519PublicKey: true } };
 export function ed25519PublicKey(data: Uint8Array): Ed25519PublicKey {
   if (data.length !== 32) throw new Error(`Ed25519PublicKey must be exactly 32 bytes, got ${data.length}`);
   return data as Ed25519PublicKey;
 }
 
-/** XDR: `typedef opaque Ed25519SecretKey[64]` — exactly 64 bytes. */
+/** XDR: `typedef opaque Ed25519SecretKey[64]` (exactly 64 bytes). */
 export type Ed25519SecretKey = FixedBytes<64> & { readonly __brand: { readonly Ed25519SecretKey: true } };
 export function ed25519SecretKey(data: Uint8Array): Ed25519SecretKey {
   if (data.length !== 64) throw new Error(`Ed25519SecretKey must be exactly 64 bytes, got ${data.length}`);
   return data as Ed25519SecretKey;
 }
 
-/** XDR: `typedef opaque MlDsa65Signature[3309]` — exactly 3309 bytes. */
+/** XDR: `typedef opaque MlDsa65Signature[3309]` (exactly 3309 bytes). */
 export type MlDsa65Signature = FixedBytes<3309> & { readonly __brand: { readonly MlDsa65Signature: true } };
 export function mlDsa65Signature(data: Uint8Array): MlDsa65Signature {
   if (data.length !== 3309) throw new Error(`MlDsa65Signature must be exactly 3309 bytes, got ${data.length}`);
   return data as MlDsa65Signature;
 }
 
-/** XDR: `typedef opaque MlDsa65PublicKey[1952]` — exactly 1952 bytes. */
+/** XDR: `typedef opaque MlDsa65PublicKey[1952]` (exactly 1952 bytes). */
 export type MlDsa65PublicKey = FixedBytes<1952> & { readonly __brand: { readonly MlDsa65PublicKey: true } };
 export function mlDsa65PublicKey(data: Uint8Array): MlDsa65PublicKey {
   if (data.length !== 1952) throw new Error(`MlDsa65PublicKey must be exactly 1952 bytes, got ${data.length}`);
   return data as MlDsa65PublicKey;
 }
 
-/** XDR: `typedef opaque MlDsa65SecretKey[4032]` — exactly 4032 bytes. */
+/** XDR: `typedef opaque MlDsa65SecretKey[4032]` (exactly 4032 bytes). */
 export type MlDsa65SecretKey = FixedBytes<4032> & { readonly __brand: { readonly MlDsa65SecretKey: true } };
 export function mlDsa65SecretKey(data: Uint8Array): MlDsa65SecretKey {
   if (data.length !== 4032) throw new Error(`MlDsa65SecretKey must be exactly 4032 bytes, got ${data.length}`);
@@ -113,7 +113,7 @@ export type PublicKey =
   | { scheme: proto.CryptographicScheme.MlDsa65; mldsa65: proto.MlDsa65PublicKey }
 ;
 
-/** XDR: `typedef opaque PublicKeyHash[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque PublicKeyHash[32]` (exactly 32 bytes). */
 export type PublicKeyHash = FixedBytes<32> & { readonly __brand: { readonly PublicKeyHash: true } };
 export function publicKeyHash(data: Uint8Array): PublicKeyHash {
   if (data.length !== 32) throw new Error(`PublicKeyHash must be exactly 32 bytes, got ${data.length}`);
@@ -129,7 +129,7 @@ export type ExtensionPoint =
   | { v: 0 }
 ;
 
-/** XDR: `typedef opaque SHA256Hash[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque SHA256Hash[32]` (exactly 32 bytes). */
 export type SHA256Hash = FixedBytes<32> & { readonly __brand: { readonly SHA256Hash: true } };
 export function sha256Hash(data: Uint8Array): SHA256Hash {
   if (data.length !== 32) throw new Error(`SHA256Hash must be exactly 32 bytes, got ${data.length}`);
@@ -151,7 +151,7 @@ export function configHash(val: proto.SHA256Hash): ConfigHash {
   return val as ConfigHash;
 }
 
-/** XDR: `typedef opaque StorageLongHash[2048]` — exactly 2048 bytes. */
+/** XDR: `typedef opaque StorageLongHash[2048]` (exactly 2048 bytes). */
 export type StorageLongHash = FixedBytes<2048> & { readonly __brand: { readonly StorageLongHash: true } };
 export function storageLongHash(data: Uint8Array): StorageLongHash {
   if (data.length !== 2048) throw new Error(`StorageLongHash must be exactly 2048 bytes, got ${data.length}`);
@@ -178,7 +178,7 @@ export function proposalHeaderHash(val: proto.SHA256Hash): ProposalHeaderHash {
   return val as ProposalHeaderHash;
 }
 
-/** XDR: `typedef opaque ContractAddress[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque ContractAddress[32]` (exactly 32 bytes). */
 export type ContractAddress = FixedBytes<32> & { readonly __brand: { readonly ContractAddress: true } };
 export function contractAddress(data: Uint8Array): ContractAddress {
   if (data.length !== 32) throw new Error(`ContractAddress must be exactly 32 bytes, got ${data.length}`);
@@ -194,7 +194,7 @@ export enum StorageKeyType {
   OutboundQueue = 5,
 }
 
-/** XDR: `typedef opaque StorageKeyContractData[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque StorageKeyContractData[32]` (exactly 32 bytes). */
 export type StorageKeyContractData = FixedBytes<32> & { readonly __brand: { readonly StorageKeyContractData: true } };
 export function storageKeyContractData(data: Uint8Array): StorageKeyContractData {
   if (data.length !== 32) throw new Error(`StorageKeyContractData must be exactly 32 bytes, got ${data.length}`);
