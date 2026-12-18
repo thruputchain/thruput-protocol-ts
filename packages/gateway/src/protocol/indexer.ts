@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -62,7 +62,7 @@ export const kMaxEventFiltersPerQuery = 5n;
  */
 export type kMaxEventFiltersPerQuery = 5;
 
-/** XDR: `typedef ContractAddress ContractAddressList<kMaxContractAddressesPerEventFilter>` — max {@link kMaxContractAddressesPerEventFilter} elements. */
+/** XDR: `typedef ContractAddress ContractAddressList<kMaxContractAddressesPerEventFilter>` (max {@link kMaxContractAddressesPerEventFilter} elements). */
 export type ContractAddressList = VarArray<proto.ContractAddress, proto.kMaxContractAddressesPerEventFilter> & { readonly __brand: { readonly ContractAddressList: true } };
 export function contractAddressList(val: proto.ContractAddress[]): ContractAddressList {
   if (val.length > Number(proto.kMaxContractAddressesPerEventFilter)) throw new Error(`ContractAddressList exceeds max length kMaxContractAddressesPerEventFilter, got ${val.length}`);
@@ -83,7 +83,7 @@ export interface EventFilter {
   topics: proto.EventTopicFilter;
 }
 
-/** XDR: `typedef EventFilter EventFilterList<kMaxEventFiltersPerQuery>` — max {@link kMaxEventFiltersPerQuery} elements. */
+/** XDR: `typedef EventFilter EventFilterList<kMaxEventFiltersPerQuery>` (max {@link kMaxEventFiltersPerQuery} elements). */
 export type EventFilterList = VarArray<proto.EventFilter, proto.kMaxEventFiltersPerQuery> & { readonly __brand: { readonly EventFilterList: true } };
 export function eventFilterList(val: proto.EventFilter[]): EventFilterList {
   if (val.length > Number(proto.kMaxEventFiltersPerQuery)) throw new Error(`EventFilterList exceeds max length kMaxEventFiltersPerQuery, got ${val.length}`);
@@ -199,6 +199,7 @@ export interface IndexerCommittedBlockPayload {
   consensus_value: proto.ConsensusValue;
   event_logs: proto.TxEventLogBatch;
   tx_bodies: proto.ProposedTransactionBatch;
+  outbound_messages: proto.OutboundMessageBatch;
 }
 
 export interface IndexerCommittedBlockIdentity {
@@ -228,7 +229,7 @@ export type IndexerProgress =
   | { state: number }
 ;
 
-/** XDR: `typedef string IndexerFailureMessage<1024>` — max 1024 bytes. */
+/** XDR: `typedef string IndexerFailureMessage<1024>` (max 1024 bytes). */
 export type IndexerFailureMessage = VarString<1024> & { readonly __brand: { readonly IndexerFailureMessage: true } };
 export function indexerFailureMessage(val: string): IndexerFailureMessage {
   return val as IndexerFailureMessage;
@@ -297,7 +298,7 @@ export interface IndexerTxFailureNotice {
   diagnostic: proto.TxFailureDiagnostic;
 }
 
-/** XDR: `typedef IndexerTxFailureNotice IndexerTxFailureNoticeBatch<256>` — max 256 elements. */
+/** XDR: `typedef IndexerTxFailureNotice IndexerTxFailureNoticeBatch<256>` (max 256 elements). */
 export type IndexerTxFailureNoticeBatch = VarArray<proto.IndexerTxFailureNotice, 256> & { readonly __brand: { readonly IndexerTxFailureNoticeBatch: true } };
 export function indexerTxFailureNoticeBatch(val: proto.IndexerTxFailureNotice[]): IndexerTxFailureNoticeBatch {
   if (val.length > 256) throw new Error(`IndexerTxFailureNoticeBatch exceeds max length 256, got ${val.length}`);
@@ -679,13 +680,15 @@ const _IndexerCommittedBlockPayload: XdrCodec<IndexerCommittedBlockPayload> = wi
     proto.codec.ConsensusValue.encode(w, val.consensus_value);
     proto.codec.TxEventLogBatch.encode(w, val.event_logs);
     proto.codec.ProposedTransactionBatch.encode(w, val.tx_bodies);
+    proto.codec.OutboundMessageBatch.encode(w, val.outbound_messages);
   },
   decode(r) {
     const format_version = r.readUint32();
     const consensus_value = proto.codec.ConsensusValue.decode(r);
     const event_logs = proto.codec.TxEventLogBatch.decode(r);
     const tx_bodies = proto.codec.ProposedTransactionBatch.decode(r);
-    return { format_version, consensus_value, event_logs, tx_bodies };
+    const outbound_messages = proto.codec.OutboundMessageBatch.decode(r);
+    return { format_version, consensus_value, event_logs, tx_bodies, outbound_messages };
   },
 });
 

@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 // Thruput contract specification AST
 //
@@ -53,7 +53,6 @@ export enum ContractTypeKind {
   U128 = 6,
   I128 = 7,
   String = 8,
-  Bytes = 9,
   Address = 10,
   Option = 11,
   Vector = 12,
@@ -79,8 +78,7 @@ export type ContractType =
   | { v: proto.ContractTypeKind.I64 }
   | { v: proto.ContractTypeKind.U128 }
   | { v: proto.ContractTypeKind.I128 }
-  | { v: proto.ContractTypeKind.String }
-  | { v: proto.ContractTypeKind.Bytes }
+  | { v: proto.ContractTypeKind.String; max_len: bigint }
   | { v: proto.ContractTypeKind.Address }
   | { v: proto.ContractTypeKind.Option; option_inner: proto.ContractType }
   | { v: proto.ContractTypeKind.Vector; vector: proto.ContractVectorType }
@@ -293,8 +291,7 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
       case proto.ContractTypeKind.I128:
         break;
       case proto.ContractTypeKind.String:
-        break;
-      case proto.ContractTypeKind.Bytes:
+        w.writeUint32(val.max_len);
         break;
       case proto.ContractTypeKind.Address:
         break;
@@ -355,9 +352,8 @@ const _ContractType: XdrCodec<ContractType> = withCodecBudget<ContractType>({
       case proto.ContractTypeKind.I128:
         return { v } as ContractType;
       case proto.ContractTypeKind.String:
-        return { v } as ContractType;
-      case proto.ContractTypeKind.Bytes:
-        return { v } as ContractType;
+        const max_len = r.readUint32();
+        return { v, max_len };
       case proto.ContractTypeKind.Address:
         return { v } as ContractType;
       case proto.ContractTypeKind.Option:

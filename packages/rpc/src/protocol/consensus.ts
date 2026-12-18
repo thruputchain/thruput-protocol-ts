@@ -1,14 +1,14 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
 
 
 
-/** XDR: `typedef opaque Upgrade<128>` — max 128 bytes. */
+/** XDR: `typedef opaque Upgrade<128>` (max 128 bytes). */
 export type Upgrade = VarBytes<128> & { readonly __brand: { readonly Upgrade: true } };
 export function upgrade(data: Uint8Array): Upgrade {
   if (data.length > 128) throw new Error(`Upgrade exceeds max length 128, got ${data.length}`);
@@ -21,7 +21,7 @@ export interface ConsensusValue {
   prev_hash: proto.ConsensusValueHash;
   proposal_header: proto.ProposalHeader;
   proposal_txs_hash: proto.ProposalTxsHash;
-  /** XDR: `Upgrade upgrades<6>` — max 6 elements. */
+  /** XDR: `Upgrade upgrades<6>` (max 6 elements). */
   upgrades: VarArray<proto.Upgrade, 6>;
 }
 

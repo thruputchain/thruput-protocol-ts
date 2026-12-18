@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -29,7 +29,7 @@ export const kMaxTopics = 3n;
  */
 export type kMaxTopics = 3;
 
-/** XDR: `typedef opaque Topic[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque Topic[32]` (exactly 32 bytes). */
 export type Topic = FixedBytes<32> & { readonly __brand: { readonly Topic: true } };
 export function topic(data: Uint8Array): Topic {
   if (data.length !== 32) throw new Error(`Topic must be exactly 32 bytes, got ${data.length}`);
@@ -39,7 +39,7 @@ export function topic(data: Uint8Array): Topic {
 export interface TxEmittedEvent {
   contract_address: proto.ContractAddress;
   num_topics: bigint;
-  /** XDR: `opaque serialized_event<kMaxEventLength>` — max {@link kMaxEventLength} bytes. */
+  /** XDR: `opaque serialized_event<kMaxEventLength>` (max {@link kMaxEventLength} bytes). */
   serialized_event: VarBytes<proto.kMaxEventLength>;
 }
 
@@ -48,7 +48,7 @@ export interface TxEventLog {
   exec_result: proto.ExecResult;
   root_output: proto.InvocationFrameOutput;
   gas_consumed: proto.GasAmount;
-  /** XDR: `TxEmittedEvent events<kMaxEventsPerTransaction>` — max {@link kMaxEventsPerTransaction} elements. */
+  /** XDR: `TxEmittedEvent events<kMaxEventsPerTransaction>` (max {@link kMaxEventsPerTransaction} elements). */
   events: VarArray<proto.TxEmittedEvent, proto.kMaxEventsPerTransaction>;
 }
 

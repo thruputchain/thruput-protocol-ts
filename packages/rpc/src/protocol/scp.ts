@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 // Copyright 2015 Stellar Development Foundation and contributors. Licensed
 // under the Apache License, Version 2.0. See the COPYING file at the root
@@ -12,7 +12,7 @@ import * as proto from "./index.js";
 
 
 
-/** XDR: `typedef opaque SCPHash[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque SCPHash[32]` (exactly 32 bytes). */
 export type SCPHash = FixedBytes<32> & { readonly __brand: { readonly SCPHash: true } };
 export function scpHash(data: Uint8Array): SCPHash {
   if (data.length !== 32) throw new Error(`SCPHash must be exactly 32 bytes, got ${data.length}`);

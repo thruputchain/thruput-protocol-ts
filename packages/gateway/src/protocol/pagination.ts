@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 // clang-format off
 
@@ -34,7 +34,7 @@ export const kMaxPaginationCursorBytes = 256n;
  */
 export type kMaxPaginationCursorBytes = 256;
 
-/** XDR: `typedef opaque PaginationCursor<kMaxPaginationCursorBytes>` — max {@link kMaxPaginationCursorBytes} bytes. */
+/** XDR: `typedef opaque PaginationCursor<kMaxPaginationCursorBytes>` (max {@link kMaxPaginationCursorBytes} bytes). */
 export type PaginationCursor = VarBytes<proto.kMaxPaginationCursorBytes> & { readonly __brand: { readonly PaginationCursor: true } };
 export function paginationCursor(data: Uint8Array): PaginationCursor {
   if (data.length > Number(proto.kMaxPaginationCursorBytes)) throw new Error(`PaginationCursor exceeds max length kMaxPaginationCursorBytes, got ${data.length}`);

@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 8704f18a34bd45db56b316bb7d3c49cb3057bea9
+// Generated from x23c commit: bfc42c5952f50c1e200febb327fdb596a9fba66c
 
 // Base test types — no cross-type references.
 // Not part of the protocol — used only by the test suite.
@@ -36,21 +36,21 @@ export enum TestStatusCode {
   Internal = 2,
 }
 
-/** XDR: `typedef opaque TestHash[32]` — exactly 32 bytes. */
+/** XDR: `typedef opaque TestHash[32]` (exactly 32 bytes). */
 export type TestHash = FixedBytes<32> & { readonly __brand: { readonly TestHash: true } };
 export function testHash(data: Uint8Array): TestHash {
   if (data.length !== 32) throw new Error(`TestHash must be exactly 32 bytes, got ${data.length}`);
   return data as TestHash;
 }
 
-/** XDR: `typedef opaque TestEntrypointId[8]` — exactly 8 bytes. */
+/** XDR: `typedef opaque TestEntrypointId[8]` (exactly 8 bytes). */
 export type TestEntrypointId = FixedBytes<8> & { readonly __brand: { readonly TestEntrypointId: true } };
 export function testEntrypointId(data: Uint8Array): TestEntrypointId {
   if (data.length !== 8) throw new Error(`TestEntrypointId must be exactly 8 bytes, got ${data.length}`);
   return data as TestEntrypointId;
 }
 
-/** XDR: `typedef opaque TestPayload<1024>` — max 1024 bytes. */
+/** XDR: `typedef opaque TestPayload<1024>` (max 1024 bytes). */
 export type TestPayload = VarBytes<1024> & { readonly __brand: { readonly TestPayload: true } };
 export function testPayload(data: Uint8Array): TestPayload {
   if (data.length > 1024) throw new Error(`TestPayload exceeds max length 1024, got ${data.length}`);
@@ -89,12 +89,12 @@ export type TestExtPoint =
 ;
 
 export interface TestMatrix {
-  /** XDR: `unsigned int row[3]` — exactly 3 elements. */
+  /** XDR: `unsigned int row[3]` (exactly 3 elements). */
   row: FixedArray<bigint, 3>;
 }
 
 export interface TestScores {
-  /** XDR: `unsigned int values<10>` — max 10 elements. */
+  /** XDR: `unsigned int values<10>` (max 10 elements). */
   values: VarArray<bigint, 10>;
 }
 
