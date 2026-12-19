@@ -7,9 +7,10 @@ import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, 
 import * as proto from "./index.js";
 
 
-/** XDR: `typedef opaque Bytes<>`. */
-export type Bytes = Uint8Array & { readonly __brand: { readonly Bytes: true } };
+/** XDR: `typedef opaque Bytes<kDogwoodMaxPayloadBytes>` (max {@link kDogwoodMaxPayloadBytes} bytes). */
+export type Bytes = VarBytes<proto.kDogwoodMaxPayloadBytes> & { readonly __brand: { readonly Bytes: true } };
 export function bytes(data: Uint8Array): Bytes {
+  if (data.length > Number(proto.kDogwoodMaxPayloadBytes)) throw new Error(`Bytes exceeds max length kDogwoodMaxPayloadBytes, got ${data.length}`);
   return data as Bytes;
 }
 
@@ -21,8 +22,8 @@ export interface DogwoodStandaloneConfig {
 
 export interface DogwoodReceived {
   from: proto.ValidatorID;
-  /** XDR: `opaque payload<>`. */
-  payload: Uint8Array;
+  /** XDR: `opaque payload<kDogwoodMaxPayloadBytes>` (max {@link kDogwoodMaxPayloadBytes} bytes). */
+  payload: VarBytes<proto.kDogwoodMaxPayloadBytes>;
 }
 
 
@@ -37,8 +38,8 @@ export interface dogwoodapi_send_args {
 //
 
 const _Bytes: XdrCodec<Bytes> = {
-  encode(w, val) { w.writeVarOpaque(val, Number(0xFFFFFFFF)); },
-  decode(r) { return bytes(r.readVarOpaque(Number(0xFFFFFFFF))); },
+  encode(w, val) { w.writeVarOpaque(val, Number(proto.kDogwoodMaxPayloadBytes)); },
+  decode(r) { return bytes(r.readVarOpaque(Number(proto.kDogwoodMaxPayloadBytes))); },
 };
 
 const _DogwoodStandaloneConfig: XdrCodec<DogwoodStandaloneConfig> = withCodecBudget<DogwoodStandaloneConfig>({
@@ -58,11 +59,11 @@ const _DogwoodStandaloneConfig: XdrCodec<DogwoodStandaloneConfig> = withCodecBud
 const _DogwoodReceived: XdrCodec<DogwoodReceived> = withCodecBudget<DogwoodReceived>({
   encode(w, val) {
     proto.codec.ValidatorID.encode(w, val.from);
-    w.writeVarOpaque(val.payload, Number(0xFFFFFFFF));
+    w.writeVarOpaque(val.payload, Number(proto.kDogwoodMaxPayloadBytes));
   },
   decode(r) {
     const from = proto.codec.ValidatorID.decode(r);
-    const payload = r.readVarOpaque(Number(0xFFFFFFFF));
+    const payload = r.readVarOpaque(Number(proto.kDogwoodMaxPayloadBytes));
     return { from, payload };
   },
 });
