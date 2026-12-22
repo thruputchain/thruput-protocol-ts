@@ -31,8 +31,13 @@ export enum BlockLookupOutcome {
   BlockNotFound = 1,
 }
 
+export interface IndexedBlock {
+  value: proto.ConsensusValue;
+  transaction_count: bigint;
+}
+
 export type BlockLookupResult =
-  | { outcome: proto.BlockLookupOutcome.BlockFound; value: proto.ConsensusValue }
+  | { outcome: proto.BlockLookupOutcome.BlockFound; block: proto.IndexedBlock }
   | { outcome: number }
 ;
 
@@ -374,17 +379,29 @@ const _BlockLookupOutcome: XdrCodec<BlockLookupOutcome> = {
   decode(r) { return Number(r.readInt32()) as BlockLookupOutcome; },
 };
 
+const _IndexedBlock: XdrCodec<IndexedBlock> = withCodecBudget<IndexedBlock>({
+  encode(w, val) {
+    proto.codec.ConsensusValue.encode(w, val.value);
+    w.writeUint64(val.transaction_count);
+  },
+  decode(r) {
+    const value = proto.codec.ConsensusValue.decode(r);
+    const transaction_count = r.readUint64();
+    return { value, transaction_count };
+  },
+});
+
 const _BlockLookupResult: XdrCodec<BlockLookupResult> = withCodecBudget<BlockLookupResult>({
   encode(w, val) {
     w.writeInt32(BigInt(val.outcome));
     switch (val.outcome) {
       case proto.BlockLookupOutcome.BlockFound:
       {
-        const v = val as { outcome: number; value: proto.ConsensusValue };
-        if (v.value === undefined) {
-          throw new Error("BlockLookupResult encode: value is undefined");
+        const v = val as { outcome: number; block: proto.IndexedBlock };
+        if (v.block === undefined) {
+          throw new Error("BlockLookupResult encode: block is undefined");
         }
-        proto.codec.ConsensusValue.encode(w, v.value);
+        proto.codec.IndexedBlock.encode(w, v.block);
         break;
       }
     }
@@ -393,8 +410,8 @@ const _BlockLookupResult: XdrCodec<BlockLookupResult> = withCodecBudget<BlockLoo
     const outcome = Number(r.readInt32());
     switch (outcome) {
       case proto.BlockLookupOutcome.BlockFound:
-        const value = proto.codec.ConsensusValue.decode(r);
-        return { outcome, value };
+        const block = proto.codec.IndexedBlock.decode(r);
+        return { outcome, block };
       default:
         return { outcome };
     }
@@ -971,6 +988,7 @@ export const codec = {
   TxInfoOutcome: _TxInfoOutcome,
   TxInfoResult: _TxInfoResult,
   BlockLookupOutcome: _BlockLookupOutcome,
+  IndexedBlock: _IndexedBlock,
   BlockLookupResult: _BlockLookupResult,
   IdentifiedEventBatch: _IdentifiedEventBatch,
   TxInfoBatch: _TxInfoBatch,
