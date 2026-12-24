@@ -87,9 +87,16 @@ export interface DogwoodDelivery {
   pkg: proto.DogwoodPackage;
 }
 
+export const kDogwoodMaxRoutes = 32n;
+/**
+ * Type-level value of {@link kDogwoodMaxRoutes}, for use in array-bound positions.
+ * @hidden
+ */
+export type kDogwoodMaxRoutes = 32;
+
 export interface DogwoodRouting {
-  /** XDR: `DogwoodTree routes<>`. */
-  routes: proto.DogwoodTree[];
+  /** XDR: `DogwoodTree routes<kDogwoodMaxRoutes>` (max {@link kDogwoodMaxRoutes} elements). */
+  routes: VarArray<proto.DogwoodTree, proto.kDogwoodMaxRoutes>;
 }
 
 export interface DogwoodDeliveryEnvelope {
@@ -215,10 +222,10 @@ const _DogwoodDelivery: XdrCodec<DogwoodDelivery> = withCodecBudget<DogwoodDeliv
 
 const _DogwoodRouting: XdrCodec<DogwoodRouting> = withCodecBudget<DogwoodRouting>({
   encode(w, val) {
-    VarArrayCodec(proto.codec.DogwoodTree, Number(0xFFFFFFFF)).encode(w, val.routes);
+    VarArrayCodec(proto.codec.DogwoodTree, Number(proto.kDogwoodMaxRoutes)).encode(w, val.routes);
   },
   decode(r) {
-    const routes = VarArrayCodec(proto.codec.DogwoodTree, Number(0xFFFFFFFF)).decode(r);
+    const routes = VarArrayCodec(proto.codec.DogwoodTree, Number(proto.kDogwoodMaxRoutes)).decode(r);
     return { routes };
   },
 });
