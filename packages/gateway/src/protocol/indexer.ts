@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 30105424a8fa342fa6cc1df4a8f2afdb4d3d4165
+// Generated from x23c commit: b1c3baacf648fe08116d91b6ec59b16511e66299
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -67,6 +67,13 @@ export const kMaxEventFiltersPerQuery = 5n;
  */
 export type kMaxEventFiltersPerQuery = 5;
 
+export const kMaxTopicsPerPosition = 5n;
+/**
+ * Type-level value of {@link kMaxTopicsPerPosition}, for use in array-bound positions.
+ * @hidden
+ */
+export type kMaxTopicsPerPosition = 5;
+
 /** XDR: `typedef ContractAddress ContractAddressList<kMaxContractAddressesPerEventFilter>` (max {@link kMaxContractAddressesPerEventFilter} elements). */
 export type ContractAddressList = VarArray<proto.ContractAddress, proto.kMaxContractAddressesPerEventFilter> & { readonly __brand: { readonly ContractAddressList: true } };
 export function contractAddressList(val: proto.ContractAddress[]): ContractAddressList {
@@ -75,12 +82,12 @@ export function contractAddressList(val: proto.ContractAddress[]): ContractAddre
 }
 
 export interface EventTopicFilter {
-  /** XDR: `Topic topic0<>`. */
-  topic0: proto.Topic[];
-  /** XDR: `Topic topic1<>`. */
-  topic1: proto.Topic[];
-  /** XDR: `Topic topic2<>`. */
-  topic2: proto.Topic[];
+  /** XDR: `Topic topic0<kMaxTopicsPerPosition>` (max {@link kMaxTopicsPerPosition} elements). */
+  topic0: VarArray<proto.Topic, proto.kMaxTopicsPerPosition>;
+  /** XDR: `Topic topic1<kMaxTopicsPerPosition>` (max {@link kMaxTopicsPerPosition} elements). */
+  topic1: VarArray<proto.Topic, proto.kMaxTopicsPerPosition>;
+  /** XDR: `Topic topic2<kMaxTopicsPerPosition>` (max {@link kMaxTopicsPerPosition} elements). */
+  topic2: VarArray<proto.Topic, proto.kMaxTopicsPerPosition>;
 }
 
 export interface EventFilter {
@@ -426,14 +433,14 @@ const _ContractAddressList = VarArrayCodec(() => proto.codec.ContractAddress, Nu
 
 const _EventTopicFilter: XdrCodec<EventTopicFilter> = withCodecBudget<EventTopicFilter>({
   encode(w, val) {
-    VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).encode(w, val.topic0);
-    VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).encode(w, val.topic1);
-    VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).encode(w, val.topic2);
+    VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).encode(w, val.topic0);
+    VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).encode(w, val.topic1);
+    VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).encode(w, val.topic2);
   },
   decode(r) {
-    const topic0 = VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).decode(r);
-    const topic1 = VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).decode(r);
-    const topic2 = VarArrayCodec(proto.codec.Topic, Number(0xFFFFFFFF)).decode(r);
+    const topic0 = VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).decode(r);
+    const topic1 = VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).decode(r);
+    const topic2 = VarArrayCodec(proto.codec.Topic, Number(proto.kMaxTopicsPerPosition)).decode(r);
     return { topic0, topic1, topic2 };
   },
 });
