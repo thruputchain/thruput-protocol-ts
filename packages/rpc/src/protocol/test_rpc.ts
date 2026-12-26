@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: b1c3baacf648fe08116d91b6ec59b16511e66299
+// Generated from x23c commit: 9878eb2906fcc0ecbb43f2bf20a31611f677bbeb
 
 // A program to test the rpc driver, used in {s}rpcthroughput.
 // This file is present in protocol/ to support cross-language RPC testing.
