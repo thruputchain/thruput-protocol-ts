@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: 9878eb2906fcc0ecbb43f2bf20a31611f677bbeb
+// Generated from x23c commit: e702bda0f9954c4ca7e7bcd8f1aa62d90b58f972
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, Uint64Codec } from "@thruputchain/xdr";
 import * as proto from "./index.js";
