@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: e702bda0f9954c4ca7e7bcd8f1aa62d90b58f972
+// Generated from x23c commit: e4d3eababeb93bb0cd0678493eeb4ae0228a22c6
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
@@ -29,6 +29,9 @@ export type TxInfoResult =
 export enum BlockLookupOutcome {
   BlockFound = 0,
   BlockNotFound = 1,
+  BlockNotReady = 2,
+  BlockInternalFailure = 3,
+  BlockQueryNotSupported = 4,
 }
 
 export interface IndexedBlock {
@@ -170,6 +173,7 @@ export enum IndexerQueryOutcome {
   IndexerQueryInternalFailure = 2,
   IndexerQueryInvalidCursor = 3,
   IndexerQueryHistoryUnavailable = 4,
+  IndexerQueryNotSupported = 5,
 }
 
 export type EventPageResult =

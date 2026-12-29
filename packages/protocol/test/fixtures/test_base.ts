@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: e702bda0f9954c4ca7e7bcd8f1aa62d90b58f972
+// Generated from x23c commit: e4d3eababeb93bb0cd0678493eeb4ae0228a22c6
 
 // Base test types — no cross-type references.
 // Not part of the protocol — used only by the test suite.
