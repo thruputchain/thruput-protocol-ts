@@ -1,7 +1,7 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: e4d3eababeb93bb0cd0678493eeb4ae0228a22c6
+// Generated from x23c commit: a20aa003b590528df85a94e63cf2f87d1d710c63
 
 // Compound test types — reference base types via proto barrel.
 // Not part of the protocol — used only by the test suite.
