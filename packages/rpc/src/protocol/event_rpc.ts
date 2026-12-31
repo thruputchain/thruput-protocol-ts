@@ -1,12 +1,19 @@
 // -*- TypeScript -*-
 // Generated Code: DO NOT CHECK IN
 
-// Generated from x23c commit: a20aa003b590528df85a94e63cf2f87d1d710c63
+// Generated from x23c commit: ca055525583993e58a7cfe8933f2c0c0cae959d8
 
 import { type XdrCodec, withCodecBudget, VoidCodec, OptionCodec, VarArrayCodec, FixedArrayCodec, type FixedBytes, type FixedArray, type VarBytes, type VarArray, type VarString, type RpcProgramMeta } from "@thruputchain/xdr";
 import * as proto from "./index.js";
 
 
+
+export interface EncodedTxEvent {
+  /** XDR: `opaque pair<>`. */
+  pair: Uint8Array;
+  event_log_length: bigint;
+  nondeterministic_data_length: bigint;
+}
 
 
 export interface eventexecutor_report_tx_failure_args {
@@ -17,9 +24,8 @@ export interface eventexecutor_report_tx_failure_args {
 export interface eventexecutor_emit_event_args {
   arg0: proto.BlockID;
   arg1: proto.TransactionID;
-  arg2: proto.TxEventLog;
-  arg3: proto.ProposedTransaction;
-  arg4: proto.OutboundMessageBatch;
+  arg2: proto.EncodedTxEvent;
+  arg3: proto.OutboundMessageBatch;
 }
 
 export interface EventBlockRoots {
@@ -48,6 +54,20 @@ export interface eventsched_commit_block_args {
 // XDR Codecs below this point
 //
 
+const _EncodedTxEvent: XdrCodec<EncodedTxEvent> = withCodecBudget<EncodedTxEvent>({
+  encode(w, val) {
+    w.writeVarOpaque(val.pair, Number(0xFFFFFFFF));
+    w.writeUint32(val.event_log_length);
+    w.writeUint32(val.nondeterministic_data_length);
+  },
+  decode(r) {
+    const pair = r.readVarOpaque(Number(0xFFFFFFFF));
+    const event_log_length = r.readUint32();
+    const nondeterministic_data_length = r.readUint32();
+    return { pair, event_log_length, nondeterministic_data_length };
+  },
+});
+
 const _eventexecutor_report_tx_failure_args: XdrCodec<eventexecutor_report_tx_failure_args> = withCodecBudget<eventexecutor_report_tx_failure_args>({
   encode(w, val) {
     proto.codec.TransactionHash.encode(w, val.arg0);
@@ -64,17 +84,15 @@ const _eventexecutor_emit_event_args: XdrCodec<eventexecutor_emit_event_args> = 
   encode(w, val) {
     proto.codec.BlockID.encode(w, val.arg0);
     proto.codec.TransactionID.encode(w, val.arg1);
-    proto.codec.TxEventLog.encode(w, val.arg2);
-    proto.codec.ProposedTransaction.encode(w, val.arg3);
-    proto.codec.OutboundMessageBatch.encode(w, val.arg4);
+    proto.codec.EncodedTxEvent.encode(w, val.arg2);
+    proto.codec.OutboundMessageBatch.encode(w, val.arg3);
   },
   decode(r) {
     const arg0 = proto.codec.BlockID.decode(r);
     const arg1 = proto.codec.TransactionID.decode(r);
-    const arg2 = proto.codec.TxEventLog.decode(r);
-    const arg3 = proto.codec.ProposedTransaction.decode(r);
-    const arg4 = proto.codec.OutboundMessageBatch.decode(r);
-    return { arg0, arg1, arg2, arg3, arg4 };
+    const arg2 = proto.codec.EncodedTxEvent.decode(r);
+    const arg3 = proto.codec.OutboundMessageBatch.decode(r);
+    return { arg0, arg1, arg2, arg3 };
   },
 });
 
@@ -142,6 +160,7 @@ const _eventsched_commit_block_args: XdrCodec<eventsched_commit_block_args> = wi
 });
 
 export const codec = {
+  EncodedTxEvent: _EncodedTxEvent,
   EventBlockRoots: _EventBlockRoots,
   EventBlockResult: _EventBlockResult,
 } as const;
